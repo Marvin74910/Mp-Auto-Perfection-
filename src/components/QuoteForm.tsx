@@ -1,20 +1,18 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { useId, useState, type FormEvent } from "react";
-import { Mail, Send, Star } from "lucide-react";
-import { quoteServices, site, type QuoteServiceId } from "@/data/site";
+import { useId, useRef, useState, type FormEvent } from "react";
+import { CircleAlert, CircleCheck, LoaderCircle, Phone, Send, Star } from "lucide-react";
+import { links, quoteServices, site, type QuoteServiceId } from "@/data/site";
+import { HONEYPOT_FIELD, detailFields } from "@/lib/contact";
 import { WhatsAppIcon } from "./icons";
+
+type Status = "idle" | "sending" | "success" | "error";
 
 const serviceIds = quoteServices.map((s) => s.id) as string[];
 
 function isServiceId(value: string | null): value is QuoteServiceId {
   return value !== null && serviceIds.includes(value);
-}
-
-function labelOf(id: QuoteServiceId) {
-  const s = quoteServices.find((q) => q.id === id);
-  return s ? `${s.label} (${s.hint})` : id;
 }
 
 /** Lit ?service=… dans l'URL pour présélectionner la prestation. */
@@ -29,8 +27,9 @@ export function QuoteForm({ initialService }: { initialService?: QuoteServiceId 
   const uid = useId();
   const [service, setService] = useState<QuoteServiceId | "">(initialService ?? "");
   const [multi, setMulti] = useState<QuoteServiceId[]>([]);
-  const [sent, setSent] = useState<null | "whatsapp" | "email">(null);
+  const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
+  const formRef = useRef<HTMLFormElement>(null);
 
   const selected = quoteServices.find((s) => s.id === service);
   const furnitureSelected: QuoteServiceId[] =
@@ -47,12 +46,11 @@ export function QuoteForm({ initialService }: { initialService?: QuoteServiceId 
     setMulti((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
   }
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (status === "sending") return;
     setError("");
     const form = event.currentTarget;
-    const submitter = (event.nativeEvent as SubmitEvent).submitter as HTMLButtonElement | null;
-    const channel = submitter?.value === "email" ? "email" : "whatsapp";
     const data = new FormData(form);
     const get = (name: string) => String(data.get(name) ?? "").trim();
 
@@ -65,48 +63,92 @@ export function QuoteForm({ initialService }: { initialService?: QuoteServiceId 
       return;
     }
 
-    const lines: string[] = [`Bonjour ${site.name}, je souhaite un devis.`, ""];
-    if (service === "plusieurs") {
-      lines.push(`Prestations : ${multi.map(labelOf).join(", ")}`);
-    } else {
-      lines.push(`Prestation : ${labelOf(service)}`);
-    }
-    if (autoSelected && get("vehicule")) lines.push(`Véhicule : ${get("vehicule")}`);
-
-    const details: [string, string][] = [
-      ["canape_places", "Canapé — nombre de places"],
-      ["canape_tissu", "Canapé — type de tissu"],
-      ["matelas_taille", "Matelas — dimensions"],
-      ["matelas_quantite", "Matelas — quantité"],
-      ["tapis_dimensions", "Tapis — dimensions"],
-      ["tapis_quantite", "Tapis — quantité"],
-      ["chaises_quantite", "Chaises — quantité"],
-    ];
-    for (const [name, label] of details) {
-      if (get(name)) lines.push(`${label} : ${get(name)}`);
+    const details: Record<string, string> = {};
+    for (const key of Object.keys(detailFields)) {
+      if (get(key)) details[key] = get(key);
     }
 
-    lines.push("", `Nom : ${get("nom")}`, `Téléphone : ${get("telephone")}`, `Ville / CP : ${get("ville")}`);
-    if (get("message")) lines.push("", `Besoin : ${get("message")}`);
-
-    const text = lines.join("\n");
-    if (channel === "whatsapp") {
-      window.open(`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
-    } else {
-      const subject = `Demande de devis — ${service === "plusieurs" ? "Plusieurs prestations" : labelOf(service)}`;
-      window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
+    setStatus("sending");
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          service,
+          services: service === "plusieurs" ? multi : [],
+          nom: get("nom"),
+          telephone: get("telephone"),
+          email: get("email"),
+          ville: get("ville"),
+          message: get("message"),
+          rgpd: data.get("rgpd") === "on",
+          details,
+          [HONEYPOT_FIELD]: get(HONEYPOT_FIELD),
+        }),
+      });
+      const result = (await res.json().catch(() => null)) as
+        | { ok: boolean; error?: string; fields?: Record<string, string> }
+        | null;
+      if (res.ok && result?.ok) {
+        setStatus("success");
+        form.reset();
+        setMulti([]);
+        formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
+      }
+      const fieldErrors = result?.fields ? Object.values(result.fields) : [];
+      setError(fieldErrors.length > 0 ? fieldErrors.join(" ") : "");
+      setStatus("error");
+    } catch {
+      setError("");
+      setStatus("error");
     }
-    setSent(channel);
   }
 
   const id = (name: string) => `${uid}-${name}`;
 
+  if (status === "success") {
+    return (
+      <div role="status" className="card scroll-mt-28 p-6 text-center sm:p-10">
+        <CircleCheck className="mx-auto size-12 text-champagne" aria-hidden="true" />
+        <h3 className="mt-4 font-display text-2xl font-bold text-pearl">Demande envoyée, merci !</h3>
+        <p className="mx-auto mt-3 max-w-md text-silk/80">
+          J&apos;ai bien reçu votre demande et je vous recontacte rapidement. Pour une question urgente, appelez-moi au{" "}
+          <a href={links.tel} className="font-semibold text-pearl underline underline-offset-4">
+            {site.phoneDisplay}
+          </a>
+          .
+        </p>
+        <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
+          <a href={links.whatsapp} target="_blank" rel="noopener noreferrer" className="btn bg-[#25D366] text-onyx hover:bg-[#1fb957]">
+            <WhatsAppIcon className="size-5" /> Envoyer des photos sur WhatsApp
+          </a>
+          <button type="button" onClick={() => setStatus("idle")} className="btn-ghost">
+            Faire une autre demande
+          </button>
+        </div>
+      </div>
+    );
+  }
+
   return (
-    <form onSubmit={handleSubmit} className="card space-y-6 p-5 sm:p-8" aria-describedby={id("intro")}>
+    <form
+      ref={formRef}
+      onSubmit={handleSubmit}
+      aria-busy={status === "sending"}
+      className="card relative scroll-mt-28 space-y-6 p-5 sm:p-8"
+      aria-describedby={id("intro")}
+    >
       <p id={id("intro")} className="text-sm text-silk/80">
-        Remplissez ce formulaire : votre demande s&apos;ouvre prête à envoyer sur <strong className="text-pearl">WhatsApp</strong> ou
-        par <strong className="text-pearl">e-mail</strong>. Réponse rapide, devis gratuit et sans engagement.
+        Remplissez ce formulaire : votre demande m&apos;est envoyée directement par e-mail. Réponse rapide, devis
+        gratuit et sans engagement.
       </p>
+
+      {/* Champ piège anti-spam : invisible pour les visiteurs, rempli uniquement par les robots. */}
+      <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+        <label htmlFor={id(HONEYPOT_FIELD)}>Ne pas remplir ce champ</label>
+        <input id={id(HONEYPOT_FIELD)} name={HONEYPOT_FIELD} type="text" tabIndex={-1} autoComplete="off" />
+      </div>
 
       <fieldset>
         <legend className="label">
@@ -271,7 +313,7 @@ export function QuoteForm({ initialService }: { initialService?: QuoteServiceId 
           <label htmlFor={id("nom")} className="label">
             Nom <span className="text-pearl">*</span>
           </label>
-          <input id={id("nom")} name="nom" required autoComplete="name" className="field" placeholder="Votre nom" />
+          <input id={id("nom")} name="nom" required minLength={2} maxLength={100} autoComplete="name" className="field" placeholder="Votre nom" />
         </div>
         <div>
           <label htmlFor={id("telephone")} className="label">
@@ -296,7 +338,14 @@ export function QuoteForm({ initialService }: { initialService?: QuoteServiceId 
         <label htmlFor={id("ville")} className="label">
           Ville / Code postal <span className="text-pearl">*</span>
         </label>
-        <input id={id("ville")} name="ville" required autoComplete="address-level2" className="field" placeholder="Ex. Rumilly 74150" />
+        <input id={id("ville")} name="ville" required minLength={2} autoComplete="address-level2" className="field" placeholder="Ex. Rumilly 74150" />
+      </div>
+
+      <div>
+        <label htmlFor={id("email")} className="label">
+          E-mail <span className="font-normal text-silk/70">(optionnel, pour recevoir le devis par écrit)</span>
+        </label>
+        <input id={id("email")} name="email" type="email" autoComplete="email" inputMode="email" className="field" placeholder="vous@exemple.fr" />
       </div>
 
       <div>
@@ -307,6 +356,7 @@ export function QuoteForm({ initialService }: { initialService?: QuoteServiceId 
           id={id("message")}
           name="message"
           rows={4}
+          maxLength={3000}
           className="field resize-y"
           placeholder="Taches, odeurs (tabac, animaux), état général, disponibilités… Vous pourrez joindre des photos sur WhatsApp."
         />
@@ -320,32 +370,57 @@ export function QuoteForm({ initialService }: { initialService?: QuoteServiceId 
         </span>
       </label>
 
-      {error && (
-        <p role="alert" className="rounded-lg border border-marble/30 bg-velvet px-4 py-3 text-sm text-pearl">
+      {error && status !== "error" && (
+        <p role="alert" className="flex items-start gap-2 rounded-lg border border-champagne/50 bg-velvet px-4 py-3 text-sm text-pearl">
+          <CircleAlert className="mt-0.5 size-4 shrink-0 text-champagne" aria-hidden="true" />
           {error}
         </p>
       )}
 
-      <div className="grid gap-3 sm:grid-cols-2">
-        <button type="submit" name="canal" value="whatsapp" className="btn bg-[#25D366] text-onyx hover:bg-[#1fb957]">
-          <WhatsAppIcon className="size-5" />
-          Envoyer sur WhatsApp
-        </button>
-        <button type="submit" name="canal" value="email" className="btn-primary">
-          <Mail className="size-5" aria-hidden="true" />
-          Envoyer par e-mail
-        </button>
-      </div>
-
-      {sent && (
-        <p role="status" className="flex items-start gap-2 rounded-lg border border-marble/30 bg-velvet/25 px-4 py-3 text-sm text-silk">
-          <Send className="mt-0.5 size-4 shrink-0 text-champagne" aria-hidden="true" />
-          {sent === "whatsapp"
-            ? "Votre message est prêt dans WhatsApp : il ne vous reste qu'à appuyer sur « Envoyer »."
-            : "Votre e-mail est prêt dans votre messagerie : il ne vous reste qu'à l'envoyer."}{" "}
-          Rien ne s&apos;est ouvert ? Appelez le {site.phoneDisplay}.
-        </p>
+      {status === "error" && (
+        <div role="alert" className="rounded-xl border border-champagne/50 bg-velvet p-4 text-sm text-pearl sm:p-5">
+          <p className="flex items-start gap-2 font-semibold">
+            <CircleAlert className="mt-0.5 size-4 shrink-0 text-champagne" aria-hidden="true" />
+            {error || "Oups, votre demande n'a pas pu être envoyée."}
+          </p>
+          <p className="mt-1 text-silk/85">
+            {error ? "Corrigez ces informations puis réessayez, ou contactez-moi directement :" : "Réessayez dans un instant, ou contactez-moi directement :"}
+          </p>
+          <div className="mt-4 grid gap-2 sm:grid-cols-2">
+            <a href={links.tel} className="btn-secondary">
+              <Phone className="size-4" aria-hidden="true" /> Appeler le {site.phoneDisplay}
+            </a>
+            <a href={links.whatsapp} target="_blank" rel="noopener noreferrer" className="btn bg-[#25D366] text-onyx hover:bg-[#1fb957]">
+              <WhatsAppIcon className="size-4" /> Écrire sur WhatsApp
+            </a>
+          </div>
+        </div>
       )}
+
+      <button type="submit" disabled={status === "sending"} className="btn-primary w-full py-4 text-base disabled:cursor-wait disabled:opacity-80">
+        {status === "sending" ? (
+          <>
+            <LoaderCircle className="size-5 animate-spin" aria-hidden="true" />
+            Envoi en cours…
+          </>
+        ) : (
+          <>
+            <Send className="size-5" aria-hidden="true" />
+            Envoyer ma demande de devis
+          </>
+        )}
+      </button>
+
+      <p className="text-center text-xs text-silk/70">
+        Vous préférez en parler ?{" "}
+        <a href={links.tel} className="font-semibold text-pearl underline underline-offset-4">
+          {site.phoneDisplay}
+        </a>{" "}
+        ·{" "}
+        <a href={links.whatsapp} target="_blank" rel="noopener noreferrer" className="font-semibold text-pearl underline underline-offset-4">
+          WhatsApp
+        </a>
+      </p>
     </form>
   );
 }

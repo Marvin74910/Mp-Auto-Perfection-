@@ -414,7 +414,7 @@ export const faq: { question: string; answer: string }[] = [
   {
     question: "Pourquoi le nettoyage de canapé ou de matelas est-il uniquement sur devis ?",
     answer:
-      "Chaque meuble est différent : le prix dépend des dimensions, du nombre de places ou d'unités, du type de tissu et du degré d'encrassement. Envoyez-moi quelques photos via le formulaire ou WhatsApp et je vous réponds rapidement avec un devis gratuit et sans engagement.",
+      "Chaque meuble est différent : le prix dépend des dimensions, du nombre de places ou d'unités, du type de tissu et du degré d'encrassement. Décrivez votre meuble via le formulaire de devis ou envoyez-moi quelques photos sur WhatsApp, et je vous réponds rapidement avec un devis gratuit et sans engagement.",
   },
   {
     question: "Que se passe-t-il si je ne suis pas satisfait du résultat ?",

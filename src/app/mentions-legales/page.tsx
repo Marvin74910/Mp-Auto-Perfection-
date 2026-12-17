@@ -37,9 +37,11 @@ export default function LegalPage() {
           <div>
             <h2>Données personnelles (RGPD)</h2>
             <p>
-              Les informations saisies dans le formulaire de devis (nom, téléphone, ville, description du besoin) sont
-              transmises directement par WhatsApp ou e-mail à {site.name}. Elles servent uniquement à répondre à votre
-              demande et ne sont ni cédées ni revendues. Le site ne stocke aucune donnée de formulaire sur son serveur.
+              Les informations saisies dans le formulaire de devis (prestation, nom, téléphone, e-mail facultatif,
+              ville, précisions et description du besoin) sont transmises par e-mail à {site.name} via le service
+              d&apos;envoi Resend (Resend Inc., États-Unis), qui agit comme sous-traitant technique. Elles servent
+              uniquement à répondre à votre demande et ne sont ni cédées ni revendues. Le site lui-même ne conserve
+              aucune donnée de formulaire.
             </p>
             <p className="mt-3">
               Conformément au RGPD, vous disposez d&apos;un droit d&apos;accès, de rectification et de suppression de vos

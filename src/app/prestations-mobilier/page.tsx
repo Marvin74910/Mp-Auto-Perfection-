@@ -84,7 +84,7 @@ export default function FurniturePage() {
         </div>
       </section>
 
-      <CtaBand title="Votre canapé mérite une seconde jeunesse" text="Envoyez une photo sur WhatsApp ou via le formulaire : devis gratuit et sans engagement." />
+      <CtaBand title="Votre canapé mérite une seconde jeunesse" text="Décrivez votre meuble via le formulaire ou envoyez une photo sur WhatsApp : devis gratuit et sans engagement." />
     </>
   );
 }
