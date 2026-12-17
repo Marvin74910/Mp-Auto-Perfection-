@@ -10,7 +10,7 @@ const path = "/realisations";
 export const metadata = pageMetadata({
   title: "Réalisations avant / après — intérieur auto & canapés",
   description:
-    "Photos avant / après de nettoyages intérieurs de voitures, canapés, matelas et tapis réalisés à domicile en Haute-Savoie, Ain et Savoie par MP Auto Perfection.",
+    "Photos avant / après de nettoyages intérieurs de voitures et de canapés réalisés à domicile en Haute-Savoie, Ain et Savoie par MP Auto Perfection.",
   path,
 });
 
@@ -30,9 +30,9 @@ export default function RealisationsPage() {
       <section className="section" aria-labelledby="real-auto">
         <div className="container-page">
           <SectionHeading id="real-auto" eyebrow="Automobile" title="Intérieurs de véhicules" />
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {auto.map((r) => (
-              <BeforeAfter key={r.title} item={r} />
+          <div className="grid gap-5 sm:grid-cols-2">
+            {auto.map((r, i) => (
+              <BeforeAfter key={`auto-${i}`} item={r} />
             ))}
           </div>
         </div>
@@ -40,10 +40,10 @@ export default function RealisationsPage() {
 
       <section className="section border-t border-marble/15 bg-velvet/25" aria-labelledby="real-mobilier">
         <div className="container-page">
-          <SectionHeading id="real-mobilier" eyebrow="Mobilier" title="Canapés, matelas & tapis" />
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {mobilier.map((r) => (
-              <BeforeAfter key={r.title} item={r} />
+          <SectionHeading id="real-mobilier" eyebrow="Mobilier" title="Canapés" />
+          <div className="grid gap-5 sm:grid-cols-2">
+            {mobilier.map((r, i) => (
+              <BeforeAfter key={`mobilier-${i}`} item={r} />
             ))}
           </div>
         </div>

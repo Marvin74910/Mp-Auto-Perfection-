@@ -157,10 +157,10 @@ export default function HomePage() {
             </Link>
           </div>
           <div className="grid gap-5 md:grid-cols-3">
-            {[realisations.find((r) => r.category === "auto"), ...realisations.filter((r) => r.category === "mobilier").slice(0, 2)]
+            {[...realisations.filter((r) => r.category === "auto").slice(0, 2), realisations.find((r) => r.category === "mobilier")]
               .filter((r) => r !== undefined)
-              .map((r) => (
-                <BeforeAfter key={r.title} item={r} />
+              .map((r, i) => (
+                <BeforeAfter key={`real-${i}`} item={r} />
               ))}
           </div>
         </div>

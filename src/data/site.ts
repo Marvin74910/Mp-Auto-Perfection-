@@ -443,50 +443,42 @@ export type Realisation = {
 export const realisations: Realisation[] = [
   {
     category: "auto",
-    title: "Intérieur Complet — sièges tissu tachés",
+    title: "Intérieur complet (Avant/Après)",
     city: "", // ex. "Valserhône"
-    description: "Injection-extraction des sièges et tapis, vapeur et ozone contre les odeurs.",
-    before: "",
+    description: "Nettoyage intérieur complet du véhicule.",
+    before: "", // ex. "/realisations/auto-avant.jpg"
     after: "",
   },
   {
     category: "auto",
-    title: "Intérieur Complet — poils d'animaux",
+    title: "Intérieur complet (Avant/Après)",
     city: "", // ex. "Valserhône"
-    description: "Retrait des poils incrustés, nettoyage des moquettes et désodorisation à l'ozone.",
-    before: "",
+    description: "Nettoyage intérieur complet du véhicule.",
+    before: "", // ex. "/realisations/auto-avant.jpg"
     after: "",
   },
   {
     category: "auto",
-    title: "Sièges cuir & alcantara",
+    title: "Intérieur complet (Avant/Après)",
     city: "", // ex. "Valserhône"
-    description: "Nettoyage et soin des sièges cuir et alcantara, plastiques et vitres.",
-    before: "",
+    description: "Nettoyage intérieur complet du véhicule.",
+    before: "", // ex. "/realisations/auto-avant.jpg"
+    after: "",
+  },
+  {
+    category: "auto",
+    title: "Intérieur complet (Avant/Après)",
+    city: "", // ex. "Valserhône"
+    description: "Nettoyage intérieur complet du véhicule.",
+    before: "", // ex. "/realisations/auto-avant.jpg"
     after: "",
   },
   {
     category: "mobilier",
-    title: "Canapé d'angle en tissu",
+    title: "Canapé (Avant/Après)",
     city: "", // ex. "Valserhône"
-    description: "Taches et auréoles éliminées par injection-extraction, couleurs ravivées.",
-    before: "",
-    after: "",
-  },
-  {
-    category: "mobilier",
-    title: "Matelas 2 places",
-    city: "", // ex. "Valserhône"
-    description: "Désinfection vapeur et injection-extraction contre acariens et taches.",
-    before: "",
-    after: "",
-  },
-  {
-    category: "mobilier",
-    title: "Tapis de salon",
-    city: "", // ex. "Valserhône"
-    description: "Fibres remises à neuf et saletés incrustées éliminées.",
-    before: "",
+    description: "Nettoyage du canapé en profondeur.",
+    before: "", // ex. "/realisations/canape-avant.jpg"
     after: "",
   },
 ];
