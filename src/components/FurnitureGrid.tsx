@@ -7,8 +7,8 @@ import { furnitureIcons } from "./icons";
 export function FurnitureGrid({ detailed = false }: { detailed?: boolean }) {
   return (
     <div>
-      <div className="mb-8 flex items-start gap-3 rounded-2xl border border-brand-500/30 bg-brand-500/[0.07] p-4 text-sm text-zinc-200 sm:items-center sm:p-5">
-        <FileText className="size-5 shrink-0 text-brand-400" aria-hidden="true" />
+      <div className="mb-8 flex items-start gap-3 rounded-2xl border border-quartz bg-anthracite/40 p-4 text-sm text-blanc sm:items-center sm:p-5">
+        <FileText className="size-5 shrink-0 text-blanc" aria-hidden="true" />
         <p>{furnitureQuoteNotice}</p>
       </div>
       <div className="grid gap-5 sm:grid-cols-2 lg:gap-6">
@@ -18,30 +18,30 @@ export function FurnitureGrid({ detailed = false }: { detailed?: boolean }) {
             <article
               key={service.id}
               id={service.id}
-              className="card group flex scroll-mt-28 flex-col p-6 transition-colors hover:border-ink-600 sm:p-7"
+              className="card group flex scroll-mt-28 flex-col p-6 transition-colors hover:border-quartz sm:p-7"
             >
               <div className="mb-5 flex items-center justify-between gap-4">
-                <span className="grid size-12 place-items-center rounded-xl bg-ink-800 text-brand-400 ring-1 ring-ink-700">
+                <span className="grid size-12 place-items-center rounded-xl bg-anthracite text-blanc ring-1 ring-anthracite">
                   <Icon className="size-6" aria-hidden="true" />
                 </span>
-                <span className="rounded-full border border-ink-600 px-3 py-1 text-xs font-semibold text-zinc-300">
+                <span className="rounded-full border border-quartz px-3 py-1 text-xs font-semibold text-blanc/85">
                   Sur devis gratuit
                 </span>
               </div>
-              <h3 className="font-display text-xl font-bold text-white">
+              <h3 className="font-display text-xl font-bold text-blanc">
                 {detailed ? service.title : service.name}
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-zinc-400 sm:text-[15px]">{service.description}</p>
+              <p className="mt-2 text-sm leading-relaxed text-blanc/70 sm:text-[15px]">{service.description}</p>
               <ul className="mt-5 grid grid-cols-2 gap-x-3 gap-y-2">
                 {service.benefits.map((b) => (
-                  <li key={b} className="flex items-center gap-2 text-sm text-zinc-300">
-                    <Check className="size-4 shrink-0 text-brand-400" aria-hidden="true" />
+                  <li key={b} className="flex items-center gap-2 text-sm text-blanc/85">
+                    <Check className="size-4 shrink-0 text-blanc" aria-hidden="true" />
                     {b}
                   </li>
                 ))}
               </ul>
-              <p className="mt-5 border-t border-ink-700 pt-4 text-xs text-zinc-500">
-                <span className="font-semibold text-zinc-400">Tarif sur devis uniquement</span> —{" "}
+              <p className="mt-5 border-t border-anthracite pt-4 text-xs text-poussiere">
+                <span className="font-semibold text-blanc/70">Tarif sur devis uniquement</span> —{" "}
                 {service.priceFactors}
               </p>
               <Link href={`/contact?service=${service.id}`} className="btn-primary mt-5 w-full">

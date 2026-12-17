@@ -4,17 +4,13 @@
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-display-family), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 
-  --color-ink-950: #09090b;
-  --color-ink-900: #0f0f11;
-  --color-ink-850: #141417;
-  --color-ink-800: #1a1a1e;
-  --color-ink-700: #26262b;
-  --color-ink-600: #3a3a41;
-
-  --color-brand-400: #ff5a66;
-  --color-brand-500: #ef2b3a;
-  --color-brand-600: #d61f2d;
-  --color-brand-700: #b01824;
+  /* Palette minérale — modifier ici pour changer tout le site */
+  --color-noir: #0a0a0a; /* Noir profond RAL 9005 : fond principal, header, footer */
+  --color-sable: #161614; /* Noir 100 Sablé : cartes secondaires, sections alternées */
+  --color-anthracite: #293133; /* Anthracite RAL 7016 : bordures, cartes mises en avant, boutons secondaires */
+  --color-quartz: #6b665e; /* Quartz RAL 7039 : bordures subtiles, icônes secondaires, séparateurs */
+  --color-poussiere: #7d7f7d; /* Gris Poussière RAL 7037 : textes secondaires, légendes, lignes barrées */
+  --color-blanc: #e9ece6; /* Blanc Gris RAL 9002 : texte principal, titres, badge, bouton principal */
 }
 
 @layer base {
@@ -23,13 +19,13 @@
     -webkit-tap-highlight-color: transparent;
   }
   body {
-    @apply bg-ink-950 text-zinc-100 antialiased;
+    @apply bg-noir text-blanc antialiased;
   }
   ::selection {
-    @apply bg-brand-500 text-white;
+    @apply bg-blanc text-noir;
   }
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-brand-500;
+    @apply outline-2 outline-offset-2 outline-blanc;
   }
   summary::-webkit-details-marker {
     display: none;
@@ -43,39 +39,52 @@
   @apply py-16 sm:py-24;
 }
 @utility eyebrow {
-  @apply inline-flex items-center gap-2 text-xs font-semibold tracking-[0.18em] text-brand-400 uppercase;
+  @apply inline-flex items-center gap-2 text-xs font-semibold tracking-[0.18em] text-poussiere uppercase;
 }
 @utility section-title {
-  @apply font-display text-3xl font-bold tracking-tight text-white text-balance sm:text-4xl;
+  @apply font-display text-3xl font-bold tracking-tight text-blanc text-balance sm:text-4xl;
 }
 @utility lead {
-  @apply text-base leading-relaxed text-zinc-400 text-pretty sm:text-lg;
+  @apply text-base leading-relaxed text-blanc/70 text-pretty sm:text-lg;
 }
 @utility card {
-  @apply rounded-2xl border border-ink-700 bg-ink-850;
+  @apply rounded-2xl border border-anthracite bg-sable;
 }
 @utility btn {
   @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition-colors duration-200 sm:text-base;
 }
 @utility btn-primary {
-  @apply btn bg-brand-500 text-white shadow-lg shadow-brand-500/25 hover:bg-brand-600;
+  @apply btn bg-blanc text-noir hover:bg-blanc/85;
 }
 @utility btn-secondary {
-  @apply btn border border-ink-600 bg-ink-800 text-zinc-100 hover:border-zinc-500 hover:bg-ink-700;
+  @apply btn border border-quartz bg-anthracite text-blanc hover:border-poussiere hover:bg-anthracite/70;
 }
 @utility btn-ghost {
-  @apply btn border border-ink-700 bg-transparent text-zinc-300 hover:border-ink-600 hover:text-white;
+  @apply btn border border-anthracite bg-transparent text-blanc/85 hover:border-quartz hover:text-blanc;
 }
 @utility field {
-  @apply w-full rounded-xl border border-ink-600 bg-ink-900 px-4 py-3 text-base text-white placeholder:text-zinc-500 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30 focus:outline-none;
+  @apply w-full rounded-xl border border-quartz bg-sable px-4 py-3 text-base text-blanc placeholder:text-poussiere focus:border-blanc focus:ring-2 focus:ring-blanc/20 focus:outline-none;
 }
 @utility label {
-  @apply mb-1.5 block text-sm font-medium text-zinc-200;
+  @apply mb-1.5 block text-sm font-medium text-blanc;
 }
 
 .bg-grid {
   background-image:
-    linear-gradient(to right, rgb(255 255 255 / 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(255 255 255 / 0.035) 1px, transparent 1px);
+    linear-gradient(to right, rgb(233 236 230 / 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(233 236 230 / 0.035) 1px, transparent 1px);
   background-size: 48px 48px;
+}
+
+/*
+ * Lisibilité (WCAG AA) : le Gris Poussière atteint 4,9:1 sur le Noir profond,
+ * mais seulement 4,49:1 sur le Sablé et 3,3:1 sur l'Anthracite. Sur ces surfaces,
+ * les textes secondaires passent en Blanc Gris à 62 % (≥ 5:1). Une surface
+ * `bg-noir` imbriquée (ex. carte 70 €) retrouve le Gris Poussière exact.
+ */
+:is(.bg-sable, .bg-anthracite, .card) :is(.text-poussiere, .eyebrow) {
+  color: color-mix(in srgb, var(--color-blanc) 62%, transparent);
+}
+:is(.bg-sable, .bg-anthracite, .card) .bg-noir :is(.text-poussiere, .eyebrow) {
+  color: var(--color-poussiere);
 }

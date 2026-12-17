@@ -17,7 +17,7 @@ export function SectionHeading({
     <div className={`mb-10 max-w-3xl sm:mb-14 ${center ? "mx-auto text-center" : ""}`}>
       {eyebrow && (
         <p className="eyebrow mb-3">
-          <span className="h-px w-6 bg-brand-500" aria-hidden="true" />
+          <span className="h-px w-6 bg-quartz" aria-hidden="true" />
           {eyebrow}
         </p>
       )}

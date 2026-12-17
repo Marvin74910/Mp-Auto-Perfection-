@@ -18,7 +18,7 @@ export default function LegalPage() {
     <>
       <PageHero breadcrumb={{ name: "Mentions légales", path }} title="Mentions légales & confidentialité" />
       <section className="section">
-        <div className="container-page max-w-3xl space-y-10 text-zinc-300 [&_h2]:mb-3 [&_h2]:font-display [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-white [&_p]:leading-relaxed">
+        <div className="container-page max-w-3xl space-y-10 text-blanc/85 [&_h2]:mb-3 [&_h2]:font-display [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-blanc [&_p]:leading-relaxed">
           <div>
             <h2>Éditeur du site</h2>
             <p>

@@ -11,6 +11,12 @@ choix du formulaire de devis.
   (ex. `"/realisations/canape-avant.jpg"`) dans `realisations`.
 - **SIRET** : renseignez `site.legal.siret` (page mentions légales).
 
+## Couleurs
+La palette (Noir RAL 9005, Sablé, Anthracite RAL 7016, Quartz RAL 7039, Gris Poussière RAL 7037,
+Blanc Gris RAL 9002) est définie une seule fois en haut de `src/app/globals.css` (`--color-…`) :
+changer une valeur met à jour tout le site. Classes Tailwind : `bg-noir`, `bg-sable`, `bg-anthracite`,
+`border-quartz`, `text-poussiere`, `text-blanc`.
+
 ## Formulaire de devis
 Aucun serveur ni clé requis : la demande s'ouvre pré-remplie dans WhatsApp ou dans la messagerie e-mail
 du client. Lien direct avec prestation présélectionnée : `/contact?service=canape`

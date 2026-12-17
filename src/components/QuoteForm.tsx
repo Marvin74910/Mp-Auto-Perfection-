@@ -103,14 +103,14 @@ export function QuoteForm({ initialService }: { initialService?: QuoteServiceId 
 
   return (
     <form onSubmit={handleSubmit} className="card space-y-6 p-5 sm:p-8" aria-describedby={id("intro")}>
-      <p id={id("intro")} className="text-sm text-zinc-400">
-        Remplissez ce formulaire : votre demande s&apos;ouvre prête à envoyer sur <strong className="text-zinc-200">WhatsApp</strong> ou
-        par <strong className="text-zinc-200">e-mail</strong>. Réponse rapide, devis gratuit et sans engagement.
+      <p id={id("intro")} className="text-sm text-blanc/70">
+        Remplissez ce formulaire : votre demande s&apos;ouvre prête à envoyer sur <strong className="text-blanc">WhatsApp</strong> ou
+        par <strong className="text-blanc">e-mail</strong>. Réponse rapide, devis gratuit et sans engagement.
       </p>
 
       <fieldset>
         <legend className="label">
-          Prestation souhaitée <span className="text-brand-400">*</span>
+          Prestation souhaitée <span className="text-blanc">*</span>
         </legend>
         <div className="mt-2 grid gap-2.5 sm:grid-cols-2">
           {quoteServices.map((s) => {
@@ -120,10 +120,10 @@ export function QuoteForm({ initialService }: { initialService?: QuoteServiceId 
                 key={s.id}
                 className={`relative flex min-h-14 cursor-pointer items-center gap-3 rounded-xl border px-4 py-3 transition-colors ${
                   checked
-                    ? "border-brand-500 bg-brand-500/10"
+                    ? "border-blanc bg-anthracite"
                     : s.featured
-                      ? "border-brand-500/40 bg-ink-900 hover:border-brand-500"
-                      : "border-ink-600 bg-ink-900 hover:border-zinc-500"
+                      ? "border-quartz bg-sable hover:border-blanc"
+                      : "border-quartz bg-sable hover:border-poussiere"
                 } ${s.featured ? "sm:col-span-2" : ""}`}
               >
                 <input
@@ -133,14 +133,14 @@ export function QuoteForm({ initialService }: { initialService?: QuoteServiceId 
                   checked={checked}
                   onChange={() => setService(s.id)}
                   required
-                  className="size-4 accent-brand-500"
+                  className="size-4 accent-blanc"
                 />
                 <span className="flex-1">
-                  <span className="block text-sm font-semibold text-white">{s.label}</span>
-                  <span className={`block text-xs ${s.featured ? "text-brand-400" : "text-zinc-500"}`}>{s.hint}</span>
+                  <span className="block text-sm font-semibold text-blanc">{s.label}</span>
+                  <span className={`block text-xs ${s.featured ? "text-blanc" : "text-poussiere"}`}>{s.hint}</span>
                 </span>
                 {s.featured && (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-brand-500 px-2.5 py-1 text-[10px] font-bold tracking-wide text-white uppercase">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-blanc px-2.5 py-1 text-[10px] font-bold tracking-wide text-noir uppercase">
                     <Star className="size-3 fill-current" aria-hidden="true" /> Recommandé
                   </span>
                 )}
@@ -151,20 +151,20 @@ export function QuoteForm({ initialService }: { initialService?: QuoteServiceId 
       </fieldset>
 
       {service === "plusieurs" && (
-        <fieldset className="rounded-xl border border-ink-700 bg-ink-900 p-4">
-          <legend className="px-1 text-sm font-medium text-zinc-200">Cochez les prestations qui vous intéressent</legend>
+        <fieldset className="rounded-xl border border-anthracite bg-sable p-4">
+          <legend className="px-1 text-sm font-medium text-blanc">Cochez les prestations qui vous intéressent</legend>
           <div className="mt-2 grid gap-2 sm:grid-cols-2">
             {quoteServices
               .filter((s) => s.kind !== "multiple")
               .map((s) => (
-                <label key={s.id} className="flex min-h-11 cursor-pointer items-center gap-3 text-sm text-zinc-300">
+                <label key={s.id} className="flex min-h-11 cursor-pointer items-center gap-3 text-sm text-blanc/85">
                   <input
                     type="checkbox"
                     checked={multi.includes(s.id)}
                     onChange={() => toggleMulti(s.id)}
-                    className="size-4 accent-brand-500"
+                    className="size-4 accent-blanc"
                   />
-                  {s.label} <span className="text-xs text-zinc-500">— {s.hint}</span>
+                  {s.label} <span className="text-xs text-poussiere">— {s.hint}</span>
                 </label>
               ))}
           </div>
@@ -174,16 +174,16 @@ export function QuoteForm({ initialService }: { initialService?: QuoteServiceId 
       {autoSelected && (
         <div>
           <label htmlFor={id("vehicule")} className="label">
-            Véhicule <span className="font-normal text-zinc-500">(optionnel)</span>
+            Véhicule <span className="font-normal text-poussiere">(optionnel)</span>
           </label>
           <input id={id("vehicule")} name="vehicule" className="field" placeholder="Ex. Peugeot 3008, sièges tissu, poils de chien" />
         </div>
       )}
 
       {furnitureSelected.length > 0 && (
-        <div className="space-y-4 rounded-xl border border-ink-700 bg-ink-900 p-4">
-          <p className="text-sm font-medium text-zinc-200">
-            Quelques précisions pour un devis juste <span className="font-normal text-zinc-500">(optionnel)</span>
+        <div className="space-y-4 rounded-xl border border-anthracite bg-sable p-4">
+          <p className="text-sm font-medium text-blanc">
+            Quelques précisions pour un devis juste <span className="font-normal text-poussiere">(optionnel)</span>
           </p>
           {furnitureSelected.includes("canape") && (
             <div className="grid gap-4 sm:grid-cols-2">
@@ -269,13 +269,13 @@ export function QuoteForm({ initialService }: { initialService?: QuoteServiceId 
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor={id("nom")} className="label">
-            Nom <span className="text-brand-400">*</span>
+            Nom <span className="text-blanc">*</span>
           </label>
           <input id={id("nom")} name="nom" required autoComplete="name" className="field" placeholder="Votre nom" />
         </div>
         <div>
           <label htmlFor={id("telephone")} className="label">
-            Téléphone <span className="text-brand-400">*</span>
+            Téléphone <span className="text-blanc">*</span>
           </label>
           <input
             id={id("telephone")}
@@ -294,7 +294,7 @@ export function QuoteForm({ initialService }: { initialService?: QuoteServiceId 
 
       <div>
         <label htmlFor={id("ville")} className="label">
-          Ville / Code postal <span className="text-brand-400">*</span>
+          Ville / Code postal <span className="text-blanc">*</span>
         </label>
         <input id={id("ville")} name="ville" required autoComplete="address-level2" className="field" placeholder="Ex. Rumilly 74150" />
       </div>
@@ -312,22 +312,22 @@ export function QuoteForm({ initialService }: { initialService?: QuoteServiceId 
         />
       </div>
 
-      <label className="flex cursor-pointer items-start gap-3 text-sm text-zinc-400">
-        <input type="checkbox" name="rgpd" required className="mt-0.5 size-4 shrink-0 accent-brand-500" />
+      <label className="flex cursor-pointer items-start gap-3 text-sm text-blanc/70">
+        <input type="checkbox" name="rgpd" required className="mt-0.5 size-4 shrink-0 accent-blanc" />
         <span>
           J&apos;accepte que mes informations soient utilisées uniquement pour traiter ma demande de devis et être
-          recontacté(e). Elles ne sont ni cédées ni revendues. <span className="text-brand-400">*</span>
+          recontacté(e). Elles ne sont ni cédées ni revendues. <span className="text-blanc">*</span>
         </span>
       </label>
 
       {error && (
-        <p role="alert" className="rounded-lg border border-brand-500/40 bg-brand-500/10 px-4 py-3 text-sm text-brand-400">
+        <p role="alert" className="rounded-lg border border-quartz bg-anthracite px-4 py-3 text-sm text-blanc">
           {error}
         </p>
       )}
 
       <div className="grid gap-3 sm:grid-cols-2">
-        <button type="submit" name="canal" value="whatsapp" className="btn bg-[#25D366] text-ink-950 hover:bg-[#1fb957]">
+        <button type="submit" name="canal" value="whatsapp" className="btn-secondary">
           <WhatsAppIcon className="size-5" />
           Envoyer sur WhatsApp
         </button>
@@ -338,8 +338,8 @@ export function QuoteForm({ initialService }: { initialService?: QuoteServiceId 
       </div>
 
       {sent && (
-        <p role="status" className="flex items-start gap-2 rounded-lg border border-ink-600 bg-ink-900 px-4 py-3 text-sm text-zinc-300">
-          <Send className="mt-0.5 size-4 shrink-0 text-brand-400" aria-hidden="true" />
+        <p role="status" className="flex items-start gap-2 rounded-lg border border-quartz bg-sable px-4 py-3 text-sm text-blanc/85">
+          <Send className="mt-0.5 size-4 shrink-0 text-blanc" aria-hidden="true" />
           {sent === "whatsapp"
             ? "Votre message est prêt dans WhatsApp : il ne vous reste qu'à appuyer sur « Envoyer »."
             : "Votre e-mail est prêt dans votre messagerie : il ne vous reste qu'à l'envoyer."}{" "}

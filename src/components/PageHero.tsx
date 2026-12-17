@@ -18,28 +18,28 @@ export function PageHero({
 }) {
   const crumbs = [{ name: "Accueil", path: "/" }, breadcrumb];
   return (
-    <section className="relative overflow-hidden border-b border-ink-700">
+    <section className="relative overflow-hidden border-b border-anthracite">
       <JsonLd data={breadcrumbJsonLd(crumbs)} />
       <div className="bg-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_top,black,transparent_70%)]" aria-hidden="true" />
-      <div className="pointer-events-none absolute -top-40 left-1/2 h-80 w-[40rem] -translate-x-1/2 rounded-full bg-brand-500/15 blur-3xl" aria-hidden="true" />
+      <div className="pointer-events-none absolute -top-40 left-1/2 h-80 w-[40rem] -translate-x-1/2 rounded-full bg-anthracite blur-3xl" aria-hidden="true" />
       <div className="container-page relative py-12 sm:py-20">
         <nav aria-label="Fil d'Ariane" className="mb-6">
-          <ol className="flex flex-wrap items-center gap-1 text-xs text-zinc-500">
+          <ol className="flex flex-wrap items-center gap-1 text-xs text-poussiere">
             <li>
-              <Link href="/" className="hover:text-zinc-300">
+              <Link href="/" className="hover:text-blanc">
                 Accueil
               </Link>
             </li>
             <li aria-hidden="true">
               <ChevronRight className="size-3" />
             </li>
-            <li aria-current="page" className="text-zinc-300">
+            <li aria-current="page" className="text-blanc/85">
               {breadcrumb.name}
             </li>
           </ol>
         </nav>
         {eyebrow && <p className="eyebrow mb-4">{eyebrow}</p>}
-        <h1 className="max-w-4xl font-display text-3xl leading-tight font-black tracking-tight text-balance text-white sm:text-5xl">
+        <h1 className="max-w-4xl font-display text-3xl leading-tight font-black tracking-tight text-balance text-blanc sm:text-5xl">
           {title}
         </h1>
         {children && <div className="lead mt-5 max-w-3xl">{children}</div>}
