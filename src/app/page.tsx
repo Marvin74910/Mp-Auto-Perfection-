@@ -1,0 +1,191 @@
+import Link from "next/link";
+import { ArrowRight, Car, Check, Sofa } from "lucide-react";
+import { AutoPricing } from "@/components/AutoPricing";
+import { BeforeAfter } from "@/components/BeforeAfter";
+import { CtaBand } from "@/components/CtaBand";
+import { Faq } from "@/components/Faq";
+import { FurnitureGrid } from "@/components/FurnitureGrid";
+import { JsonLd } from "@/components/JsonLd";
+import { Process } from "@/components/Process";
+import { SectionHeading } from "@/components/SectionHeading";
+import { Strengths } from "@/components/Strengths";
+import { ZonesOverview } from "@/components/ZonesOverview";
+import { autoFormulas, realisations, site } from "@/data/site";
+import { faqJsonLd, pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata({
+  title: "Nettoyage intérieur auto & canapé à domicile (74, 01, 73) | MP Auto Perfection",
+  description:
+    "Nettoyage intérieur de voiture (70 € / 110 €), canapés, matelas et tapis à domicile : Valserhône, Annecy, Rumilly, Aix-les-Bains, Gex… Devis gratuit.",
+  path: "/",
+  absoluteTitle: true,
+});
+
+const complet = autoFormulas.find((f) => f.highlighted) ?? autoFormulas[0];
+
+export default function HomePage() {
+  return (
+    <>
+      <JsonLd data={faqJsonLd()} />
+
+      {/* HERO */}
+      <section className="relative overflow-hidden">
+        <div
+          className="bg-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_top,black,transparent_75%)]"
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute -top-48 left-1/2 h-[28rem] w-[56rem] -translate-x-1/2 rounded-full bg-brand-500/20 blur-3xl"
+          aria-hidden="true"
+        />
+        <div className="container-page relative grid gap-10 py-12 sm:py-20 lg:grid-cols-[1.15fr_1fr] lg:items-center lg:gap-14 lg:py-24">
+          <div>
+            <p className="eyebrow mb-5">
+              <span className="size-1.5 rounded-full bg-brand-500" aria-hidden="true" />
+              {site.baseCity} · rayon {site.radiusKm} km
+            </p>
+            <h1 className="font-display text-[2rem] leading-[1.1] font-black tracking-tight text-balance text-white sm:text-5xl lg:text-[3.4rem]">
+              Nettoyage intérieur auto & canapé{" "}
+              <span className="text-brand-500">à domicile</span> en Haute-Savoie, Ain et Savoie
+            </h1>
+            <p className="lead mt-6 max-w-xl">
+              Sièges, moquettes, canapés, matelas, tapis : je remets à neuf vos textiles{" "}
+              <strong className="font-semibold text-zinc-200">directement chez vous</strong>, avec du matériel
+              professionnel Kärcher Puzzi, vapeur et ozone. Sans immobiliser votre véhicule.
+            </p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <Link href={`/contact?service=${complet.id}`} className="btn-primary px-6 py-4 text-base">
+                Réserver l&apos;{complet.name} — {complet.price} €
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </Link>
+              <Link href="/contact?service=canape" className="btn-secondary px-6 py-4 text-base">
+                Devis canapé / matelas gratuit
+              </Link>
+            </div>
+            <ul className="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-sm text-zinc-400">
+              {["Satisfait ou re-traité gratuitement", "Produits Koch Chemie", "Devis gratuit & sans engagement"].map((t) => (
+                <li key={t} className="inline-flex items-center gap-1.5">
+                  <Check className="size-4 text-brand-400" aria-hidden="true" /> {t}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
+            <Link
+              href="/prestations-automobile"
+              className="group card relative overflow-hidden p-6 transition-colors hover:border-brand-500/60 sm:p-7"
+            >
+              <div className="absolute top-0 right-0 h-32 w-32 rounded-full bg-brand-500/10 blur-2xl" aria-hidden="true" />
+              <Car className="size-8 text-brand-400" aria-hidden="true" />
+              <p className="mt-4 font-display text-xl font-bold text-white">Intérieur automobile</p>
+              <p className="mt-1 text-sm text-zinc-400">2 formules claires, à domicile ou au travail.</p>
+              <p className="mt-5 flex items-baseline gap-2">
+                <span className="text-sm text-zinc-500">à partir de</span>
+                <span className="font-display text-3xl font-black text-white">70 €</span>
+                <span className="ml-auto inline-flex items-center gap-1 text-sm font-semibold text-brand-400 group-hover:gap-2">
+                  Voir les formules <ArrowRight className="size-4 transition-all" aria-hidden="true" />
+                </span>
+              </p>
+            </Link>
+            <Link
+              href="/prestations-mobilier"
+              className="group card relative overflow-hidden p-6 transition-colors hover:border-brand-500/60 sm:p-7"
+            >
+              <div className="absolute top-0 right-0 h-32 w-32 rounded-full bg-white/5 blur-2xl" aria-hidden="true" />
+              <Sofa className="size-8 text-brand-400" aria-hidden="true" />
+              <p className="mt-4 font-display text-xl font-bold text-white">Canapés, matelas & tapis</p>
+              <p className="mt-1 text-sm text-zinc-400">Injection-extraction et vapeur contre taches, odeurs, acariens.</p>
+              <p className="mt-5 flex items-baseline gap-2">
+                <span className="font-display text-2xl font-black text-white">Sur devis gratuit</span>
+                <span className="ml-auto inline-flex items-center gap-1 text-sm font-semibold text-brand-400 group-hover:gap-2">
+                  Découvrir <ArrowRight className="size-4 transition-all" aria-hidden="true" />
+                </span>
+              </p>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* RÉASSURANCE */}
+      <section className="border-y border-ink-700 bg-ink-900 py-12 sm:py-16" aria-labelledby="pourquoi">
+        <div className="container-page">
+          <h2 id="pourquoi" className="sr-only">
+            Pourquoi choisir MP Auto Perfection
+          </h2>
+          <Strengths />
+        </div>
+      </section>
+
+      {/* AUTO */}
+      <section className="section" aria-labelledby="formules-auto">
+        <div className="container-page">
+          <SectionHeading id="formules-auto" eyebrow="Intérieur automobile" title="Nettoyage intérieur de voiture à domicile : 2 formules" center>
+            Comparez ligne par ligne : l&apos;Intérieur Complet traite en profondeur les taches, les odeurs et les
+            bactéries que la simple aspiration ne retire pas.
+          </SectionHeading>
+          <AutoPricing />
+        </div>
+      </section>
+
+      {/* MOBILIER */}
+      <section className="section border-t border-ink-700 bg-ink-900" aria-labelledby="mobilier">
+        <div className="container-page">
+          <SectionHeading id="mobilier" eyebrow="Ameublement textile" title="Nettoyage de canapés, matelas, tapis et chaises à domicile" center>
+            Le même matériel professionnel que pour l&apos;automobile, au service de votre intérieur. Chaque meuble
+            est unique : vous recevez un devis gratuit et personnalisé.
+          </SectionHeading>
+          <FurnitureGrid />
+        </div>
+      </section>
+
+      {/* PROCESS */}
+      <section className="section" aria-labelledby="comment">
+        <div className="container-page">
+          <SectionHeading id="comment" eyebrow="Simple & rapide" title="Comment se déroule une intervention ?" />
+          <Process />
+        </div>
+      </section>
+
+      {/* RÉALISATIONS */}
+      <section className="section border-t border-ink-700 bg-ink-900" aria-labelledby="avant-apres">
+        <div className="container-page">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <SectionHeading id="avant-apres" eyebrow="Réalisations" title="Avant / après : le résultat parle de lui-même" />
+            <Link href="/realisations" className="btn-ghost mb-10 shrink-0 sm:mb-14">
+              Toutes les réalisations <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
+          </div>
+          <div className="grid gap-5 md:grid-cols-3">
+            {[realisations.find((r) => r.category === "auto"), ...realisations.filter((r) => r.category === "mobilier").slice(0, 2)]
+              .filter((r) => r !== undefined)
+              .map((r) => (
+                <BeforeAfter key={r.title} item={r} />
+              ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ZONES */}
+      <section className="section" aria-labelledby="zones">
+        <div className="container-page">
+          <SectionHeading id="zones" eyebrow="Zones d'intervention" title="Intervention à domicile dans le 74, le 01 et le 73">
+            De Valserhône à Annecy, de Gex à Aix-les-Bains : je me déplace chez vous dans un rayon de {site.radiusKm} km
+            autour de {site.baseCity}.
+          </SectionHeading>
+          <ZonesOverview />
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="section border-t border-ink-700 bg-ink-900" aria-labelledby="faq">
+        <div className="container-page">
+          <SectionHeading id="faq" eyebrow="FAQ" title="Questions fréquentes" center />
+          <Faq />
+        </div>
+      </section>
+
+      <CtaBand />
+    </>
+  );
+}
