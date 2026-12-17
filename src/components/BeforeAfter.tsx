@@ -24,12 +24,17 @@ function Slot({ src, label, alt }: { src?: string; label: "Avant" | "Après"; al
   );
 }
 
+/** Texte alternatif descriptif (SEO + accessibilité) selon le type de réalisation. */
+function subject(item: Realisation) {
+  return item.category === "auto" ? "Intérieur de voiture" : "Canapé en tissu";
+}
+
 export function BeforeAfter({ item }: { item: Realisation }) {
   return (
     <article className="card p-4 sm:p-5">
       <div className="grid grid-cols-2 gap-2 sm:gap-3">
-        <Slot src={item.before} label="Avant" alt={`${item.title} — avant nettoyage`} />
-        <Slot src={item.after} label="Après" alt={`${item.title} — après nettoyage`} />
+        <Slot src={item.before} label="Avant" alt={`${subject(item)} avant nettoyage à domicile par MP Auto Perfection`} />
+        <Slot src={item.after} label="Après" alt={`${subject(item)} après nettoyage à domicile par MP Auto Perfection`} />
       </div>
       <h3 className="mt-4 font-semibold text-pearl">{item.title}</h3>
       <p className="mt-1 text-sm text-silk/80">{item.description}</p>

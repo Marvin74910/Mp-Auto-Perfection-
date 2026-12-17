@@ -14,7 +14,7 @@ export function Logo({ variant = "header", className = "" }: { variant?: "header
   if (variant === "full") {
     return (
       <Link href="/" className={`inline-block ${className}`} aria-label={`${site.name} — accueil`}>
-        <Image src={logoFull} alt={site.name} unoptimized className="h-auto w-44 object-contain sm:w-48" />
+        <Image src={logoFull} alt={`Logo ${site.name}, nettoyage intérieur auto et canapé à domicile`} unoptimized className="h-auto w-44 object-contain sm:w-48" />
       </Link>
     );
   }
@@ -22,7 +22,7 @@ export function Logo({ variant = "header", className = "" }: { variant?: "header
     <Link href="/" className={`group inline-flex shrink-0 items-center gap-3 ${className}`} aria-label={`${site.name} — accueil`}>
       <Image
         src={logoMark}
-        alt=""
+        alt={`Logo ${site.name}`}
         priority
         unoptimized
         className="h-9 w-auto shrink-0 object-contain sm:h-10 lg:h-11"

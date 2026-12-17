@@ -14,9 +14,9 @@ import { autoFormulas, realisations, site } from "@/data/site";
 import { faqJsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Nettoyage intérieur auto & canapé à domicile (74, 01, 73) | MP Auto Perfection",
+  title: "MP Auto Perfection | Nettoyage Auto & Canapé à Domicile (74, 01, 73)",
   description:
-    "Nettoyage intérieur de voiture (70 € / 110 €), canapés, matelas et tapis à domicile : Valserhône, Annecy, Rumilly, Aix-les-Bains, Gex… Devis gratuit.",
+    "Nettoyage automobile intérieur, shampouinage canapé et désinfection à domicile dans un rayon de 50 km autour de Saint-Germain-sur-Rhône. Devis gratuit.",
   path: "/",
   absoluteTitle: true,
 });

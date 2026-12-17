@@ -67,8 +67,10 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="fr" className={`${inter.variable} ${montserrat.variable}`}>
-      <body className="flex min-h-dvh flex-col font-sans">
+      <head>
         <JsonLd data={localBusinessJsonLd()} />
+      </head>
+      <body className="flex min-h-dvh flex-col font-sans">
         <a
           href="#contenu"
           className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-lg focus:bg-champagne focus:px-4 focus:py-2 focus:text-onyx"

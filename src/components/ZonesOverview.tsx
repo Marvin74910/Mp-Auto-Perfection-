@@ -10,7 +10,7 @@ export function ZonesOverview() {
           <h3 className="flex items-center gap-3 font-display text-lg font-bold text-pearl">
             <span className="grid size-10 place-items-center rounded-lg bg-velvet text-sm font-black text-pearl">
               {zone.code}
-            </span>
+            </span>{" "}
             {zone.department}
           </h3>
           <ul className="mt-4 flex flex-wrap gap-2">
