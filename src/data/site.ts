@@ -479,7 +479,7 @@ export const realisations: Realisation[] = [
     city: "", // ex. "Valserhône"
     description: "Nettoyage du canapé en profondeur.",
     before: "/images/canape-avant.jpg",
-    after: "", // photo « après » à venir : "/images/canape-apres.jpg"
+    after: "/images/canape-apres.jpg",
   },
 ];
 
