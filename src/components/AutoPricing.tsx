@@ -20,12 +20,12 @@ export function AutoPricing() {
               aria-labelledby={`formule-${formula.id}`}
               className={`relative flex flex-col rounded-3xl p-6 sm:p-8 ${
                 hl
-                  ? "order-first border-2 border-blanc bg-anthracite shadow-2xl shadow-black/60 md:order-none md:-my-4 md:py-10"
-                  : "border border-quartz bg-noir"
+                  ? "order-first border-2 border-champagne bg-velvet shadow-2xl shadow-black/60 md:order-none md:-my-4 md:py-10"
+                  : "border border-marble/25 bg-onyx"
               }`}
             >
               {hl && formula.badge && (
-                <p className="absolute -top-4 left-1/2 inline-flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-blanc px-4 py-1.5 text-xs font-bold tracking-wide whitespace-nowrap text-noir uppercase">
+                <p className="absolute -top-4 left-1/2 inline-flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-champagne px-4 py-1.5 text-xs font-bold tracking-wide whitespace-nowrap text-onyx uppercase">
                   <Star className="size-3.5 fill-current" aria-hidden="true" />
                   {formula.badge}
                 </p>
@@ -34,22 +34,22 @@ export function AutoPricing() {
               <header className="mb-6">
                 <h3
                   id={`formule-${formula.id}`}
-                  className={`font-display text-xl font-bold sm:text-2xl ${hl ? "text-blanc" : "text-blanc/85"}`}
+                  className={`font-display text-xl font-bold sm:text-2xl ${hl ? "text-pearl" : "text-silk"}`}
                 >
                   {formula.name}
                 </h3>
-                <p className={`mt-1 text-sm ${hl ? "text-blanc/85" : "text-poussiere"}`}>{formula.subtitle}</p>
+                <p className={`mt-1 text-sm ${hl ? "text-silk" : "text-silk/70"}`}>{formula.subtitle}</p>
                 <p className="mt-5 flex items-end gap-1">
                   <span
                     className={`font-display text-5xl leading-none font-black tracking-tight sm:text-6xl ${
-                      hl ? "text-blanc" : "text-blanc/85"
+                      hl ? "text-pearl" : "text-silk"
                     }`}
                   >
                     {formula.price}&nbsp;€
                   </span>
-                  <span className={`mb-1 text-sm ${hl ? "text-blanc/75" : "text-poussiere"}`}>TTC · à domicile</span>
+                  <span className={`mb-1 text-sm ${hl ? "text-silk/80" : "text-silk/70"}`}>TTC · à domicile</span>
                 </p>
-                <p className={`mt-3 text-xs font-semibold ${hl ? "text-blanc" : "text-poussiere"}`}>
+                <p className={`mt-3 text-xs font-semibold ${hl ? "text-pearl" : "text-silk/70"}`}>
                   {includedCount} / {autoFeatures.length} prestations incluses
                 </p>
               </header>
@@ -62,20 +62,20 @@ export function AutoPricing() {
                       {included ? (
                         <span
                           className={`mt-0.5 grid size-5 shrink-0 place-items-center rounded-full ${
-                            hl ? "bg-blanc text-noir" : "bg-quartz text-blanc"
+                            hl ? "bg-champagne text-onyx" : "bg-marble/15 text-pearl"
                           }`}
                         >
                           <Check className="size-3.5" strokeWidth={3} aria-hidden="true" />
                         </span>
                       ) : (
-                        <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full ring-1 ring-quartz text-poussiere">
+                        <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full ring-1 ring-marble/30 text-marble/60">
                           <X className="size-3.5" strokeWidth={3} aria-hidden="true" />
                         </span>
                       )}
                       {included ? (
-                        <span className={hl ? "text-blanc" : "text-blanc/85"}>{feature.label}</span>
+                        <span className={hl ? "text-pearl" : "text-silk"}>{feature.label}</span>
                       ) : (
-                        <span className="text-poussiere line-through decoration-poussiere">
+                        <span className="text-marble/60 line-through decoration-marble/60">
                           <span className="sr-only">Non inclus : </span>
                           {feature.label}
                         </span>
@@ -87,7 +87,7 @@ export function AutoPricing() {
 
               <Link
                 href={`/contact?service=${formula.id}`}
-                className={hl ? "btn-primary w-full py-4 text-base" : "btn-ghost w-full border-quartz"}
+                className={hl ? "btn-primary w-full py-4 text-base" : "btn-ghost w-full border-marble/25"}
               >
                 {formula.cta}
               </Link>
@@ -95,8 +95,8 @@ export function AutoPricing() {
           );
         })}
       </div>
-      <p className="mx-auto mt-10 max-w-2xl text-center text-sm text-blanc/70">
-        <span className="font-semibold text-blanc">Le bon calcul :</span> {autoUpsell}
+      <p className="mx-auto mt-10 max-w-2xl text-center text-sm text-silk/80">
+        <span className="font-semibold text-pearl">Le bon calcul :</span> {autoUpsell}
       </p>
     </div>
   );

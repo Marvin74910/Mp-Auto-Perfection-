@@ -13,25 +13,25 @@ export function CtaBand({
   return (
     <section className="section" aria-labelledby="cta-title">
       <div className="container-page">
-        <div className="relative overflow-hidden rounded-3xl border border-quartz bg-anthracite px-6 py-12 text-center sm:px-12 sm:py-16">
+        <div className="relative overflow-hidden rounded-3xl border border-champagne/40 bg-velvet px-6 py-12 text-center sm:px-12 sm:py-16">
           <div className="bg-grid pointer-events-none absolute inset-0 opacity-40" aria-hidden="true" />
           <div className="relative">
-            <h2 id="cta-title" className="font-display text-3xl font-bold text-balance text-blanc sm:text-4xl">
+            <h2 id="cta-title" className="font-display text-3xl font-bold text-balance text-pearl sm:text-4xl">
               {title}
             </h2>
-            <p className="mx-auto mt-4 max-w-2xl text-blanc/80 text-pretty">{text}</p>
+            <p className="mx-auto mt-4 max-w-2xl text-silk/85 text-pretty">{text}</p>
             <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
               <Link href="/contact" className="btn-primary">
                 Demander mon devis gratuit
               </Link>
-              <a href={links.tel} className="btn border border-quartz bg-noir/50 text-blanc hover:bg-noir">
+              <a href={links.tel} className="btn border border-marble/30 bg-onyx/50 text-pearl hover:bg-onyx">
                 <Phone className="size-4" aria-hidden="true" /> {site.phoneDisplay}
               </a>
               <a
                 href={links.whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn border border-quartz bg-noir/50 text-blanc hover:bg-noir"
+                className="btn bg-[#25D366] text-onyx hover:bg-[#1fb957]"
               >
                 <WhatsAppIcon className="size-4" /> WhatsApp
               </a>

@@ -55,7 +55,7 @@ export default function AutoPage() {
         eyebrow="Intérieur automobile · à domicile"
         title={
           <>
-            Nettoyage intérieur de voiture à domicile en <span className="text-blanc">Haute-Savoie, Ain et Savoie</span>
+            Nettoyage intérieur de voiture à domicile en <span className="text-pearl">Haute-Savoie, Ain et Savoie</span>
           </>
         }
       >
@@ -73,16 +73,16 @@ export default function AutoPage() {
         </div>
       </section>
 
-      <section className="section border-t border-anthracite bg-sable" aria-labelledby="techniques">
+      <section className="section border-t border-marble/15 bg-velvet/25" aria-labelledby="techniques">
         <div className="container-page">
           <SectionHeading id="techniques" eyebrow="Savoir-faire" title="Des techniques de pro pour un intérieur vraiment propre" />
           <div className="grid gap-5 sm:grid-cols-2">
             {techniques.map((t) => (
               <article key={t.title} className="card flex gap-4 p-6">
-                <t.icon className="size-7 shrink-0 text-blanc" aria-hidden="true" />
+                <t.icon className="size-7 shrink-0 text-pearl" aria-hidden="true" />
                 <div>
-                  <h3 className="font-semibold text-blanc">{t.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-blanc/70">{t.text}</p>
+                  <h3 className="font-semibold text-pearl">{t.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-silk/80">{t.text}</p>
                 </div>
               </article>
             ))}
@@ -97,7 +97,7 @@ export default function AutoPage() {
         </div>
       </section>
 
-      <section className="section border-t border-anthracite bg-sable" aria-labelledby="faq-auto">
+      <section className="section border-t border-marble/15 bg-velvet/25" aria-labelledby="faq-auto">
         <div className="container-page">
           <SectionHeading id="faq-auto" eyebrow="FAQ" title="Questions sur le nettoyage intérieur auto" center />
           <Faq items={autoFaq} />

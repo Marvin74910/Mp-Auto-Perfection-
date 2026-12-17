@@ -12,12 +12,12 @@ export function Process() {
     <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {steps.map((step, i) => (
         <li key={step.title} className="card relative p-6">
-          <span className="absolute top-5 right-5 font-display text-4xl font-black text-anthracite" aria-hidden="true">
+          <span className="absolute top-5 right-5 font-display text-4xl font-black text-champagne/25" aria-hidden="true">
             {i + 1}
           </span>
-          <step.icon className="mb-4 size-7 text-blanc" aria-hidden="true" />
-          <h3 className="font-semibold text-blanc">{step.title}</h3>
-          <p className="mt-2 text-sm leading-relaxed text-blanc/70">{step.text}</p>
+          <step.icon className="mb-4 size-7 text-pearl" aria-hidden="true" />
+          <h3 className="font-semibold text-pearl">{step.title}</h3>
+          <p className="mt-2 text-sm leading-relaxed text-silk/80">{step.text}</p>
         </li>
       ))}
     </ol>

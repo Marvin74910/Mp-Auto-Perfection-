@@ -38,7 +38,7 @@ export default function FurniturePage() {
         eyebrow="Ameublement textile · sur devis gratuit"
         title={
           <>
-            Nettoyage de canapé, matelas et tapis à domicile <span className="text-blanc">dans le 74, le 01 et le 73</span>
+            Nettoyage de canapé, matelas et tapis à domicile <span className="text-pearl">dans le 74, le 01 et le 73</span>
           </>
         }
       >
@@ -53,7 +53,7 @@ export default function FurniturePage() {
         </div>
       </section>
 
-      <section className="section border-t border-anthracite bg-sable" aria-labelledby="pourquoi-devis">
+      <section className="section border-t border-marble/15 bg-velvet/25" aria-labelledby="pourquoi-devis">
         <div className="container-page">
           <SectionHeading id="pourquoi-devis" eyebrow="Tarifs" title="Pourquoi un devis plutôt qu'un prix fixe ?">
             Pour vous proposer un prix juste, sans mauvaise surprise. Envoyez-moi quelques photos : le devis est
@@ -62,8 +62,8 @@ export default function FurniturePage() {
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {priceFactors.map((f) => (
               <li key={f.title} className="card p-6">
-                <h3 className="font-semibold text-blanc">{f.title}</h3>
-                <p className="mt-2 text-sm text-blanc/70">{f.text}</p>
+                <h3 className="font-semibold text-pearl">{f.title}</h3>
+                <p className="mt-2 text-sm text-silk/80">{f.text}</p>
               </li>
             ))}
           </ul>
@@ -77,7 +77,7 @@ export default function FurniturePage() {
         </div>
       </section>
 
-      <section className="section border-t border-anthracite bg-sable" aria-labelledby="faq-mobilier">
+      <section className="section border-t border-marble/15 bg-velvet/25" aria-labelledby="faq-mobilier">
         <div className="container-page">
           <SectionHeading id="faq-mobilier" eyebrow="FAQ" title="Questions sur le nettoyage de canapé et matelas" center />
           <Faq items={furnitureFaq} />

@@ -29,28 +29,28 @@ export default function HomePage() {
       <JsonLd data={faqJsonLd()} />
 
       {/* HERO */}
-      <section className="relative overflow-hidden">
+      <section className="relative overflow-hidden bg-gradient-to-b from-velvet via-velvet/70 to-onyx">
         <div
           className="bg-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_top,black,transparent_75%)]"
           aria-hidden="true"
         />
         <div
-          className="pointer-events-none absolute -top-48 left-1/2 h-[28rem] w-[56rem] -translate-x-1/2 rounded-full bg-blanc/[0.04] blur-3xl"
+          className="pointer-events-none absolute -top-48 left-1/2 h-[28rem] w-[56rem] -translate-x-1/2 rounded-full bg-champagne/10 blur-3xl"
           aria-hidden="true"
         />
         <div className="container-page relative grid gap-10 py-12 sm:py-20 lg:grid-cols-[1.15fr_1fr] lg:items-center lg:gap-14 lg:py-24">
           <div>
             <p className="eyebrow mb-5">
-              <span className="size-1.5 rounded-full bg-blanc" aria-hidden="true" />
+              <span className="size-1.5 rounded-full bg-champagne" aria-hidden="true" />
               {site.baseCity} · rayon {site.radiusKm} km
             </p>
-            <h1 className="font-display text-[2rem] leading-[1.1] font-black tracking-tight text-balance text-blanc sm:text-5xl lg:text-[3.4rem]">
+            <h1 className="font-display text-[2rem] leading-[1.1] font-black tracking-tight text-balance text-pearl sm:text-5xl lg:text-[3.4rem]">
               Nettoyage intérieur auto & canapé{" "}
-              <span className="text-blanc">à domicile</span> en Haute-Savoie, Ain et Savoie
+              <span className="text-pearl">à domicile</span> en Haute-Savoie, Ain et Savoie
             </h1>
             <p className="lead mt-6 max-w-xl">
               Sièges, moquettes, canapés, matelas, tapis : je remets à neuf vos textiles{" "}
-              <strong className="font-semibold text-blanc">directement chez vous</strong>, avec du matériel
+              <strong className="font-semibold text-pearl">directement chez vous</strong>, avec du matériel
               professionnel Kärcher Puzzi, vapeur et ozone. Sans immobiliser votre véhicule.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -62,10 +62,10 @@ export default function HomePage() {
                 Devis canapé / matelas gratuit
               </Link>
             </div>
-            <ul className="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-sm text-blanc/70">
+            <ul className="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-sm text-silk/80">
               {["Satisfait ou re-traité gratuitement", "Produits Koch Chemie", "Devis gratuit & sans engagement"].map((t) => (
                 <li key={t} className="inline-flex items-center gap-1.5">
-                  <Check className="size-4 text-blanc" aria-hidden="true" /> {t}
+                  <Check className="size-4 text-champagne" aria-hidden="true" /> {t}
                 </li>
               ))}
             </ul>
@@ -74,31 +74,31 @@ export default function HomePage() {
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
             <Link
               href="/prestations-automobile"
-              className="group card relative overflow-hidden p-6 transition-colors hover:border-blanc/60 sm:p-7"
+              className="group card relative overflow-hidden p-6 transition-colors hover:border-champagne/60 sm:p-7"
             >
-              <div className="absolute top-0 right-0 h-32 w-32 rounded-full bg-anthracite blur-2xl" aria-hidden="true" />
-              <Car className="size-8 text-blanc" aria-hidden="true" />
-              <p className="mt-4 font-display text-xl font-bold text-blanc">Intérieur automobile</p>
-              <p className="mt-1 text-sm text-blanc/70">2 formules claires, à domicile ou au travail.</p>
+              <div className="absolute top-0 right-0 h-32 w-32 rounded-full bg-champagne/15 blur-2xl" aria-hidden="true" />
+              <Car className="size-8 text-champagne" aria-hidden="true" />
+              <p className="mt-4 font-display text-xl font-bold text-pearl">Intérieur automobile</p>
+              <p className="mt-1 text-sm text-silk/80">2 formules claires, à domicile ou au travail.</p>
               <p className="mt-5 flex items-baseline gap-2">
-                <span className="text-sm text-poussiere">à partir de</span>
-                <span className="font-display text-3xl font-black text-blanc">70 €</span>
-                <span className="ml-auto inline-flex items-center gap-1 text-sm font-semibold text-blanc group-hover:gap-2">
+                <span className="text-sm text-silk/70">à partir de</span>
+                <span className="font-display text-3xl font-black text-pearl">70 €</span>
+                <span className="ml-auto inline-flex items-center gap-1 text-sm font-semibold text-pearl group-hover:gap-2">
                   Voir les formules <ArrowRight className="size-4 transition-all" aria-hidden="true" />
                 </span>
               </p>
             </Link>
             <Link
               href="/prestations-mobilier"
-              className="group card relative overflow-hidden p-6 transition-colors hover:border-blanc/60 sm:p-7"
+              className="group card relative overflow-hidden p-6 transition-colors hover:border-champagne/60 sm:p-7"
             >
-              <div className="absolute top-0 right-0 h-32 w-32 rounded-full bg-blanc/5 blur-2xl" aria-hidden="true" />
-              <Sofa className="size-8 text-blanc" aria-hidden="true" />
-              <p className="mt-4 font-display text-xl font-bold text-blanc">Canapés, matelas & tapis</p>
-              <p className="mt-1 text-sm text-blanc/70">Injection-extraction et vapeur contre taches, odeurs, acariens.</p>
+              <div className="absolute top-0 right-0 h-32 w-32 rounded-full bg-champagne/10 blur-2xl" aria-hidden="true" />
+              <Sofa className="size-8 text-champagne" aria-hidden="true" />
+              <p className="mt-4 font-display text-xl font-bold text-pearl">Canapés, matelas & tapis</p>
+              <p className="mt-1 text-sm text-silk/80">Injection-extraction et vapeur contre taches, odeurs, acariens.</p>
               <p className="mt-5 flex items-baseline gap-2">
-                <span className="font-display text-2xl font-black text-blanc">Sur devis gratuit</span>
-                <span className="ml-auto inline-flex items-center gap-1 text-sm font-semibold text-blanc group-hover:gap-2">
+                <span className="font-display text-2xl font-black text-pearl">Sur devis gratuit</span>
+                <span className="ml-auto inline-flex items-center gap-1 text-sm font-semibold text-pearl group-hover:gap-2">
                   Découvrir <ArrowRight className="size-4 transition-all" aria-hidden="true" />
                 </span>
               </p>
@@ -108,7 +108,7 @@ export default function HomePage() {
       </section>
 
       {/* RÉASSURANCE */}
-      <section className="border-y border-anthracite bg-sable py-12 sm:py-16" aria-labelledby="pourquoi">
+      <section className="border-y border-marble/15 bg-velvet/25 py-12 sm:py-16" aria-labelledby="pourquoi">
         <div className="container-page">
           <h2 id="pourquoi" className="sr-only">
             Pourquoi choisir MP Auto Perfection
@@ -129,7 +129,7 @@ export default function HomePage() {
       </section>
 
       {/* MOBILIER */}
-      <section className="section border-t border-anthracite bg-sable" aria-labelledby="mobilier">
+      <section className="section border-t border-marble/15 bg-velvet/25" aria-labelledby="mobilier">
         <div className="container-page">
           <SectionHeading id="mobilier" eyebrow="Ameublement textile" title="Nettoyage de canapés, matelas, tapis et chaises à domicile" center>
             Le même matériel professionnel que pour l&apos;automobile, au service de votre intérieur. Chaque meuble
@@ -148,7 +148,7 @@ export default function HomePage() {
       </section>
 
       {/* RÉALISATIONS */}
-      <section className="section border-t border-anthracite bg-sable" aria-labelledby="avant-apres">
+      <section className="section border-t border-marble/15 bg-velvet/25" aria-labelledby="avant-apres">
         <div className="container-page">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <SectionHeading id="avant-apres" eyebrow="Réalisations" title="Avant / après : le résultat parle de lui-même" />
@@ -178,7 +178,7 @@ export default function HomePage() {
       </section>
 
       {/* FAQ */}
-      <section className="section border-t border-anthracite bg-sable" aria-labelledby="faq">
+      <section className="section border-t border-marble/15 bg-velvet/25" aria-labelledby="faq">
         <div className="container-page">
           <SectionHeading id="faq" eyebrow="FAQ" title="Questions fréquentes" center />
           <Faq />

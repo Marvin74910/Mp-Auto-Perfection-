@@ -40,48 +40,48 @@ export default function ContactPage() {
             <h2 id="coordonnees" className="section-title text-2xl sm:text-3xl">
               Coordonnées
             </h2>
-            <a href={links.tel} className="card flex items-center gap-4 p-5 hover:border-blanc/60">
-              <Phone className="size-6 text-blanc" aria-hidden="true" />
+            <a href={links.tel} className="card flex items-center gap-4 p-5 hover:border-champagne/60">
+              <Phone className="size-6 text-champagne" aria-hidden="true" />
               <span>
-                <span className="block text-xs text-poussiere">Téléphone</span>
-                <span className="font-semibold text-blanc">{site.phoneDisplay}</span>
+                <span className="block text-xs text-silk/70">Téléphone</span>
+                <span className="font-semibold text-pearl">{site.phoneDisplay}</span>
               </span>
             </a>
             <a
               href={links.whatsapp}
               target="_blank"
               rel="noopener noreferrer"
-              className="card flex items-center gap-4 p-5 hover:border-blanc/60"
+              className="card flex items-center gap-4 p-5 hover:border-[#25D366]/60"
             >
-              <WhatsAppIcon className="size-6 text-blanc" />
+              <WhatsAppIcon className="size-6 text-[#25D366]" />
               <span>
-                <span className="block text-xs text-poussiere">WhatsApp — envoyez vos photos</span>
-                <span className="font-semibold text-blanc">{site.phoneDisplay}</span>
+                <span className="block text-xs text-silk/70">WhatsApp — envoyez vos photos</span>
+                <span className="font-semibold text-pearl">{site.phoneDisplay}</span>
               </span>
             </a>
-            <a href={links.mail} className="card flex items-center gap-4 p-5 hover:border-blanc/60">
-              <Mail className="size-6 shrink-0 text-blanc" aria-hidden="true" />
+            <a href={links.mail} className="card flex items-center gap-4 p-5 hover:border-champagne/60">
+              <Mail className="size-6 shrink-0 text-champagne" aria-hidden="true" />
               <span className="min-w-0">
-                <span className="block text-xs text-poussiere">E-mail</span>
-                <span className="block font-semibold break-all text-blanc">{site.email}</span>
+                <span className="block text-xs text-silk/70">E-mail</span>
+                <span className="block font-semibold break-all text-pearl">{site.email}</span>
               </span>
             </a>
             <div className="card flex items-center gap-4 p-5">
-              <MapPin className="size-6 shrink-0 text-blanc" aria-hidden="true" />
+              <MapPin className="size-6 shrink-0 text-champagne" aria-hidden="true" />
               <span>
-                <span className="block text-xs text-poussiere">Zone d&apos;intervention</span>
-                <span className="font-semibold text-blanc">
+                <span className="block text-xs text-silk/70">Zone d&apos;intervention</span>
+                <span className="font-semibold text-pearl">
                   {site.radiusKm} km autour de {site.baseCity} ({site.basePostalCode})
                 </span>
-                <span className="block text-sm text-blanc/70">Haute-Savoie · Ain · Savoie</span>
+                <span className="block text-sm text-silk/80">Haute-Savoie · Ain · Savoie</span>
               </span>
             </div>
-            <ul className="space-y-2 pt-2 text-sm text-blanc/70">
+            <ul className="space-y-2 pt-2 text-sm text-silk/80">
               <li className="flex items-center gap-2">
-                <ShieldCheck className="size-4 text-blanc" aria-hidden="true" /> Satisfait ou re-traité gratuitement
+                <ShieldCheck className="size-4 text-champagne" aria-hidden="true" /> Satisfait ou re-traité gratuitement
               </li>
               <li className="flex items-center gap-2">
-                <Clock className="size-4 text-blanc" aria-hidden="true" /> Intervention chez vous, sans immobilisation
+                <Clock className="size-4 text-champagne" aria-hidden="true" /> Intervention chez vous, sans immobilisation
               </li>
             </ul>
           </aside>

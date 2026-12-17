@@ -38,7 +38,7 @@ export default function RealisationsPage() {
         </div>
       </section>
 
-      <section className="section border-t border-anthracite bg-sable" aria-labelledby="real-mobilier">
+      <section className="section border-t border-marble/15 bg-velvet/25" aria-labelledby="real-mobilier">
         <div className="container-page">
           <SectionHeading id="real-mobilier" eyebrow="Mobilier" title="Canapés, matelas & tapis" />
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

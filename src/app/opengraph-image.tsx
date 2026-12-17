@@ -16,9 +16,9 @@ export default function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: 72,
-          background: "linear-gradient(135deg, #0a0a0a 0%, #161614 55%, #293133 120%)",
-          color: "#e9ece6",
-          borderBottom: "12px solid #6b665e",
+          background: "linear-gradient(135deg, #000000 0%, #000000 25%, #222d52 100%)",
+          color: "#fdffff",
+          borderBottom: "12px solid #d2b68a",
           fontFamily: "sans-serif",
         }}
       >
@@ -28,8 +28,8 @@ export default function OpengraphImage() {
               width: 84,
               height: 84,
               borderRadius: 20,
-              background: "#e9ece6",
-              color: "#0a0a0a",
+              background: "#d2b68a",
+              color: "#000000",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
@@ -45,11 +45,11 @@ export default function OpengraphImage() {
           <div style={{ fontSize: 66, fontWeight: 900, lineHeight: 1.05 }}>
             Nettoyage intérieur auto & canapé à domicile
           </div>
-          <div style={{ fontSize: 32, color: "#7d7f7d" }}>
+          <div style={{ fontSize: 32, color: "#eee5d9" }}>
             Haute-Savoie · Ain · Savoie — Intérieur Complet 110 € · Mobilier sur devis
           </div>
         </div>
-        <div style={{ display: "flex", fontSize: 34, fontWeight: 800, color: "#e9ece6" }}>{site.phoneDisplay}</div>
+        <div style={{ display: "flex", fontSize: 34, fontWeight: 800, color: "#d2b68a" }}>{site.phoneDisplay}</div>
       </div>
     ),
     size,

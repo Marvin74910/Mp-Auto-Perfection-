@@ -26,11 +26,11 @@ export default function ZonesPage() {
         véhicule et de vos canapés, matelas, tapis et chaises.
       </PageHero>
 
-      <nav aria-label="Départements" className="sticky top-16 z-30 border-b border-anthracite bg-noir/90 backdrop-blur lg:top-20">
+      <nav aria-label="Départements" className="sticky top-16 z-30 border-b border-marble/15 bg-onyx/90 backdrop-blur lg:top-20">
         <ul className="container-page flex gap-2 overflow-x-auto py-3">
           {zones.map((z) => (
             <li key={z.id}>
-              <a href={`#${z.id}`} className="inline-flex min-h-10 items-center rounded-full border border-quartz px-4 text-sm whitespace-nowrap text-blanc/85 hover:border-blanc hover:text-blanc">
+              <a href={`#${z.id}`} className="inline-flex min-h-10 items-center rounded-full border border-marble/30 px-4 text-sm whitespace-nowrap text-silk hover:border-champagne hover:text-pearl">
                 {z.department} ({z.code})
               </a>
             </li>
@@ -43,7 +43,7 @@ export default function ZonesPage() {
           key={zone.id}
           id={zone.id}
           aria-labelledby={`titre-${zone.id}`}
-          className={`section scroll-mt-32 ${i % 2 === 1 ? "border-y border-anthracite bg-sable" : ""}`}
+          className={`section scroll-mt-32 ${i % 2 === 1 ? "border-y border-marble/15 bg-velvet/25" : ""}`}
         >
           <div className="container-page">
             <div className="mb-10 max-w-3xl">
@@ -56,31 +56,31 @@ export default function ZonesPage() {
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {zone.mainCities.map((city) => (
                 <article key={city.name} className="card p-6">
-                  <h3 className="flex items-start gap-2 font-semibold text-blanc">
-                    <MapPin className="mt-0.5 size-4 shrink-0 text-blanc" aria-hidden="true" />
-                    {city.name} <span className="font-normal text-poussiere">({city.postalCode})</span>
+                  <h3 className="flex items-start gap-2 font-semibold text-pearl">
+                    <MapPin className="mt-0.5 size-4 shrink-0 text-champagne" aria-hidden="true" />
+                    {city.name} <span className="font-normal text-silk/70">({city.postalCode})</span>
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-blanc/70">{city.text}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-silk/80">{city.text}</p>
                 </article>
               ))}
             </div>
             <div className="mt-8">
-              <h3 className="mb-3 text-sm font-semibold text-blanc/85">Autres communes desservies en {zone.department}</h3>
+              <h3 className="mb-3 text-sm font-semibold text-silk">Autres communes desservies en {zone.department}</h3>
               <ul className="flex flex-wrap gap-2">
                 {zone.otherCities.map((c) => (
-                  <li key={c} className="rounded-full bg-anthracite px-3 py-1 text-xs text-blanc/70">
+                  <li key={c} className="rounded-full bg-velvet px-3 py-1 text-xs text-silk/80">
                     {c}
                   </li>
                 ))}
               </ul>
             </div>
-            <p className="mt-8 text-sm text-blanc/70">
+            <p className="mt-8 text-sm text-silk/80">
               Prestations disponibles :{" "}
-              <Link href="/prestations-automobile" className="font-semibold text-blanc hover:text-blanc/75">
+              <Link href="/prestations-automobile" className="font-semibold text-pearl hover:text-champagne">
                 nettoyage intérieur auto (70 € / 110 €)
               </Link>{" "}
               et{" "}
-              <Link href="/prestations-mobilier" className="font-semibold text-blanc hover:text-blanc/75">
+              <Link href="/prestations-mobilier" className="font-semibold text-pearl hover:text-champagne">
                 canapés, matelas, tapis et chaises sur devis
               </Link>
               .
