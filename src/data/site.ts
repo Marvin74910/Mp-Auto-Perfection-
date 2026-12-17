@@ -454,24 +454,24 @@ export const realisations: Realisation[] = [
     title: "Intérieur complet (Avant/Après)",
     city: "", // ex. "Valserhône"
     description: "Nettoyage intérieur complet du véhicule.",
-    before: "", // ex. "/realisations/auto-avant.jpg"
-    after: "",
+    before: "/images/voiture-2-avant.jpg",
+    after: "/images/voiture-2-apres.jpg",
   },
   {
     category: "auto",
     title: "Intérieur complet (Avant/Après)",
     city: "", // ex. "Valserhône"
     description: "Nettoyage intérieur complet du véhicule.",
-    before: "", // ex. "/realisations/auto-avant.jpg"
-    after: "",
+    before: "/images/voiture-3-avant.jpg",
+    after: "/images/voiture-3-apres.jpg",
   },
   {
     category: "auto",
     title: "Intérieur complet (Avant/Après)",
     city: "", // ex. "Valserhône"
     description: "Nettoyage intérieur complet du véhicule.",
-    before: "", // ex. "/realisations/auto-avant.jpg"
-    after: "",
+    before: "/images/voiture-4-avant.jpg",
+    after: "/images/voiture-4-apres.jpg",
   },
   {
     category: "mobilier",
