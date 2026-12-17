@@ -65,7 +65,7 @@ export function localBusinessJsonLd() {
     telephone: site.phoneIntl,
     email: site.email,
     image: `${site.url}/opengraph-image`,
-    logo: `${site.url}/icon.svg`,
+    logo: `${site.url}/brand/logo-full.png`,
     priceRange: "70 € - 110 € (auto) · mobilier sur devis",
     currenciesAccepted: "EUR",
     address: {

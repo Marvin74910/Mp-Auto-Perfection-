@@ -9,7 +9,7 @@ export function Footer() {
     <footer className="border-t border-marble/15 bg-onyx pb-28 md:pb-0">
       <div className="container-page grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
         <div className="space-y-4">
-          <Logo />
+          <Logo variant="full" />
           <p className="text-sm leading-relaxed text-silk/80">
             Nettoyage professionnel à domicile de l&apos;intérieur des véhicules et de l&apos;ameublement
             textile, dans un rayon de {site.radiusKm} km autour de {site.baseCity} ({site.basePostalCode}).
