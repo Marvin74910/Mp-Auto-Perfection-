@@ -4,9 +4,9 @@ import type { Realisation } from "@/data/site";
 
 function Slot({ src, label, alt }: { src?: string; label: "Avant" | "Après"; alt: string }) {
   return (
-    <figure className="relative aspect-[4/3] overflow-hidden rounded-xl bg-velvet ring-1 ring-marble/15">
+    <figure className="relative aspect-[3/4] overflow-hidden rounded-xl bg-velvet ring-1 ring-marble/15">
       {src ? (
-        <Image src={src} alt={alt} fill sizes="(min-width: 1024px) 25vw, 50vw" className="object-cover" />
+        <Image src={src} alt={alt} fill sizes="(min-width: 1024px) 300px, (min-width: 640px) 25vw, 50vw" className="object-cover object-center" />
       ) : (
         <div className="flex h-full flex-col items-center justify-center gap-2 text-silk/70">
           <Camera className="size-7" aria-hidden="true" />

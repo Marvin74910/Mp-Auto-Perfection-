@@ -7,8 +7,8 @@ Site Next.js 16 (App Router) · React 19 · Tailwind CSS 4 · Lucide React — h
 prestations mobilier, villes SEO, FAQ (aussi envoyée à Google en JSON-LD), réalisations avant/après,
 choix du formulaire de devis.
 
-- **Photos avant / après** : déposez-les dans `public/realisations/` puis renseignez `before` / `after`
-  (ex. `"/realisations/canape-avant.jpg"`) dans `realisations`.
+- **Photos avant / après** : déposez-les dans `public/images/` puis renseignez `before` / `after`
+  (ex. `"/images/canape-1-avant.jpg"`) dans `realisations`. Format conseillé : portrait 3:4, même cadrage avant et après.
 - **SIRET** : renseignez `site.legal.siret` (page mentions légales).
 
 ## Couleurs

@@ -426,8 +426,8 @@ export const faq: { question: string; answer: string }[] = [
 /* -------------------------------------------------------------------------- */
 /* 7. RÉALISATIONS AVANT / APRÈS                                              */
 /* -------------------------------------------------------------------------- */
-/*  Déposez vos photos dans /public/realisations/ puis renseignez `before` et  */
-/*  `after` (ex. "/realisations/canape-avant.jpg"). Tant qu'une photo est vide, */
+/*  Déposez vos photos dans /public/images/ puis renseignez `before` et        */
+/*  `after` (ex. "/images/canape-1-avant.jpg"). Tant qu'une photo est vide, */
 /*  un emplacement propre « Photo à venir » s'affiche à la place.              */
 
 export type Realisation = {
@@ -446,8 +446,8 @@ export const realisations: Realisation[] = [
     title: "Intérieur complet (Avant/Après)",
     city: "", // ex. "Valserhône"
     description: "Nettoyage intérieur complet du véhicule.",
-    before: "", // ex. "/realisations/auto-avant.jpg"
-    after: "",
+    before: "/images/voiture-1-avant.jpg",
+    after: "/images/voiture-1-apres.jpg",
   },
   {
     category: "auto",
