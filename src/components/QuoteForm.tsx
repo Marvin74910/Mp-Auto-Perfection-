@@ -113,7 +113,7 @@ export function QuoteForm({ initialService }: { initialService?: QuoteServiceId 
         <CircleCheck className="mx-auto size-12 text-champagne" aria-hidden="true" />
         <h3 className="mt-4 font-display text-2xl font-bold text-pearl">Demande envoyée, merci !</h3>
         <p className="mx-auto mt-3 max-w-md text-silk/80">
-          J&apos;ai bien reçu votre demande et je vous recontacte sous 2 h (de 8h à 20h). Pour une question urgente, appelez-moi au{" "}
+          J&apos;ai bien reçu votre demande et je vous recontacte sous 2 h (du lundi au samedi, de 8h à 20h). Pour une question urgente, appelez-moi au{" "}
           <a href={links.tel} className="font-semibold text-pearl underline underline-offset-4">
             {site.phoneDisplay}
           </a>
@@ -141,7 +141,7 @@ export function QuoteForm({ initialService }: { initialService?: QuoteServiceId 
     >
       <p id={id("intro")} className="text-sm text-silk/80">
         Remplissez ce formulaire : votre demande m&apos;est envoyée directement par e-mail. Réponse sous 2 h
-        (8h–20h), devis gratuit et sans engagement.
+        (lundi au samedi, 8h–20h), devis gratuit et sans engagement.
       </p>
 
       {/* Champ piège anti-spam : invisible pour les visiteurs, rempli uniquement par les robots. */}

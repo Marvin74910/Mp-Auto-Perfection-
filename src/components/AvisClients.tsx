@@ -1,8 +1,22 @@
-import { ExternalLink, Quote } from "lucide-react";
-import { avisClients, site } from "@/data/site";
+import { ExternalLink, Star } from "lucide-react";
+import { avisClients, avisSummary, site } from "@/data/site";
 import { SectionHeading } from "./SectionHeading";
 
 const MIN_AVIS = 3;
+
+function Stars({ rating }: { rating: number }) {
+  return (
+    <p className="flex gap-0.5" aria-label={`Note : ${rating} sur 5`}>
+      {Array.from({ length: 5 }, (_, i) => (
+        <Star
+          key={i}
+          className={`size-4 ${i < rating ? "fill-champagne text-champagne" : "text-marble/30"}`}
+          aria-hidden="true"
+        />
+      ))}
+    </p>
+  );
+}
 
 /**
  * Avis clients Google : uniquement des avis réels copiés depuis la fiche Google (site.ts → avisClients).
@@ -15,16 +29,16 @@ export function AvisClients() {
     <section className="section border-t border-marble/15" aria-labelledby="avis">
       <div className="container-page">
         <SectionHeading id="avis" eyebrow="Avis Google" title="Avis de clients en Haute-Savoie, Ain et Savoie" center>
-          {showCards ? null : "Les avis de mes clients sont publiés sur ma fiche Google."}
+          {showCards ? avisSummary : "Les avis de mes clients sont publiés sur ma fiche Google."}
         </SectionHeading>
         {showCards && (
           <div className="grid gap-5 md:grid-cols-3">
-            {avisClients.map((avis, i) => (
-              <figure key={`avis-${i}`} className="card flex flex-col p-6">
-                <Quote className="size-6 text-champagne" aria-hidden="true" />
-                <blockquote className="mt-3 flex-1 leading-relaxed text-silk">{avis.text}</blockquote>
+            {avisClients.map((avis) => (
+              <figure key={avis.author} className="card flex flex-col p-6">
+                <Stars rating={avis.rating} />
+                <blockquote className="mt-4 flex-1 leading-relaxed text-silk">« {avis.text} »</blockquote>
                 <figcaption className="mt-4 text-sm text-silk/70">
-                  <span className="font-semibold text-pearl">{avis.firstName}</span> · {avis.city} · {avis.date}
+                  <span className="font-semibold text-pearl">{avis.author}</span> · {avis.date}
                 </figcaption>
               </figure>
             ))}

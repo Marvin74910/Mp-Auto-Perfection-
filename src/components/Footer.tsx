@@ -27,7 +27,7 @@ export function Footer() {
             {furnitureServices.map((s) => (
               <li key={s.id}>
                 <Link
-                  href={s.id === "canape" ? "/nettoyage-canape-a-domicile-annecy" : `/prestations-mobilier#${s.id}`}
+                  href={s.id === "canape" ? "/nettoyage-canape-a-domicile" : `/prestations-mobilier#${s.id}`}
                   className="hover:text-pearl"
                 >
                   Nettoyage {s.name.toLowerCase()}
@@ -66,7 +66,7 @@ export function Footer() {
               </a>
             </li>
             <li className="flex items-center gap-2 text-silk/80">
-              <Clock className="size-4 shrink-0 text-champagne" aria-hidden="true" /> {site.hours} · {site.responseTime}
+              <Clock className="size-4 shrink-0 text-champagne" aria-hidden="true" /> {site.hours} · réponse sous 2 h
             </li>
             <li className="inline-flex items-start gap-2 text-silk/80">
               <MapPin className="mt-0.5 size-4 shrink-0 text-champagne" aria-hidden="true" />

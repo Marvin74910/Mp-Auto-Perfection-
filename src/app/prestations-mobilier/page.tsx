@@ -15,7 +15,7 @@ const description =
   "Canapé dès 45 €, matelas 45 €, tapis 35 €, déplacement inclus. Nettoyage par injection-extraction, sec au toucher en 2 à 6 h. Devis sur photo.";
 
 export const metadata = pageMetadata({
-  title: "Nettoyage canapé et matelas à domicile : Annecy, 74, 01",
+  title: "Nettoyage canapé et matelas à domicile : Valserhône, Seyssel, Rumilly",
   description,
   path,
   absoluteTitle: true,
@@ -42,13 +42,14 @@ export default function FurniturePage() {
         eyebrow="Ameublement textile · déplacement inclus"
         title={
           <>
-            Nettoyage de canapé, matelas et tapis à domicile, <span className="text-pearl">d&apos;Annecy à Valserhône</span>
+            Nettoyage de canapé, matelas et tapis à domicile, <span className="text-pearl">de Seyssel à Valserhône et Rumilly</span>
           </>
         }
       >
         Canapés, fauteuils, matelas, tapis, moquettes et chaises en tissu : je les nettoie en profondeur chez vous par
-        injection-extraction et vapeur, dans un rayon de {site.radiusKm} km autour de {site.baseCity} (74, 01, 73).
-        Prix de départ affichés, prix exact confirmé sur photo.
+        injection-extraction et vapeur, dans un rayon de {site.radiusKm} km autour de {site.baseCity} (74, 01, 73) :
+        Seyssel, Valserhône, Frangy, Rumilly, Clermont, Chindrieux, et aussi Annecy, Gex et Aix-les-Bains. Prix de départ
+        affichés, prix exact confirmé sur photo.
       </PageHero>
 
       <section className="section" aria-labelledby="prestations">
@@ -105,7 +106,7 @@ export default function FurniturePage() {
         </div>
       </section>
 
-      <CtaBand title="Votre canapé mérite une seconde jeunesse" text="Envoyez 2 photos sur WhatsApp : je confirme le prix exact avant de venir. Réponse sous 2 h (8h–20h), déplacement inclus." />
+      <CtaBand title="Votre canapé mérite une seconde jeunesse" text="Envoyez 2 photos sur WhatsApp : je confirme le prix exact avant de venir. Réponse sous 2 h (lundi au samedi, 8h–20h), déplacement inclus." />
     </>
   );
 }

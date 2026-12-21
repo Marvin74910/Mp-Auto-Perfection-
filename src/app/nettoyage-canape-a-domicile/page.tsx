@@ -10,12 +10,12 @@ import { SectionHeading } from "@/components/SectionHeading";
 import { equipment, faq, furniturePriceNotes, links, realisations, site, timings } from "@/data/site";
 import { pageMetadata, serviceJsonLd } from "@/lib/seo";
 
-const path = "/nettoyage-canape-a-domicile-annecy";
+const path = "/nettoyage-canape-a-domicile";
 const description =
-  "Canapé nettoyé chez vous à Annecy et alentours : 2–3 places dès 45 €, angle dès 75 €, déplacement inclus. Injection-extraction, sec en 2 à 6 h.";
+  "Canapé 2-3 places dès 45 €, canapé d'angle dès 75 €, déplacement inclus (rayon 50 km : Valserhône, Seyssel, Frangy, Rumilly, Annecy). Sec en 2 à 6 h.";
 
 export const metadata = pageMetadata({
-  title: "Nettoyage canapé à domicile Annecy : dès 45 €, déplacement inclus",
+  title: "Nettoyage canapé à domicile (74, 01, 73) : Valserhône, Seyssel, Rumilly",
   description,
   path,
   absoluteTitle: true,
@@ -35,27 +35,29 @@ const fabrics = ["Tissu", "Microfibre", "Velours", "Lin", "Coton"];
 const canapeFaq = [
   ...faq.filter((f) => /sèche|coûte|eau/i.test(f.question)),
   {
-    question: "Intervenez-vous à Annecy et dans les communes voisines ?",
-    answer: `Oui : Annecy, Seynod, Cran-Gevrier, Meythet, Épagny Metz-Tessy, Poisy, et plus largement toute la zone à ${site.radiusKm} km autour de ${site.baseCity} (Haute-Savoie, Ain et Savoie), déplacement inclus.`,
+    question: "Dans quelles communes nettoyez-vous les canapés à domicile ?",
+    answer: `D'abord dans le bassin proche de ${site.baseCity} : Seyssel, Valserhône / Bellegarde, Frangy, Rumilly, Clermont et Chindrieux. Annecy, Gex et Aix-les-Bains sont également desservis, comme toute la zone à ${site.radiusKm} km (Haute-Savoie, Ain et Savoie), déplacement inclus.`,
   },
 ];
 
-export default function CanapeAnnecyPage() {
+export default function CanapePage() {
   return (
     <>
-      <JsonLd data={serviceJsonLd("Nettoyage de canapé à domicile à Annecy", description, path)} />
+      <JsonLd data={serviceJsonLd("Nettoyage de canapé à domicile", description, path)} />
 
       <PageHero
-        breadcrumb={{ name: "Nettoyage de canapé à Annecy", path }}
-        eyebrow="Canapé · Annecy, 74, 01, 73"
+        breadcrumb={{ name: "Nettoyage de canapé à domicile", path }}
+        eyebrow="Canapé · Haute-Savoie, Ain, Savoie"
         title={
           <>
-            Nettoyage de canapé à domicile à Annecy <span className="text-pearl">et alentours</span>
+            Nettoyage de canapé à domicile <span className="text-pearl">en Haute-Savoie, Ain et Savoie</span>
           </>
         }
       >
-        Votre canapé en tissu nettoyé chez vous par injection-extraction avec un {equipment.extractor}. Prix de départ
-        clairs, {site.travelIncluded}, et prix exact confirmé sur photo avant de venir.
+        Votre canapé en tissu nettoyé chez vous par injection-extraction avec un {equipment.extractor}, à{" "}
+        {site.baseCity}, Seyssel, Valserhône / Bellegarde, Frangy, Rumilly, Clermont, Chindrieux, et aussi à Annecy, Gex
+        et Aix-les-Bains dans le rayon de {site.radiusKm} km. Prix de départ clairs, {site.travelIncluded}, et prix exact
+        confirmé sur photo avant de venir.
       </PageHero>
 
       <section className="section" aria-labelledby="tarifs-canape">
@@ -138,14 +140,14 @@ export default function CanapeAnnecyPage() {
 
       <section className="section border-t border-marble/15 bg-velvet/25" aria-labelledby="faq-canape">
         <div className="container-page">
-          <SectionHeading id="faq-canape" eyebrow="FAQ" title="Questions sur le nettoyage de canapé à Annecy" center />
+          <SectionHeading id="faq-canape" eyebrow="FAQ" title="Questions sur le nettoyage de canapé à domicile" center />
           <Faq items={canapeFaq} />
           <div className="mx-auto mt-10 flex max-w-3xl flex-col gap-3 sm:flex-row sm:justify-center">
             <Link href="/contact?service=canape" className="btn-primary">
               Demander un devis gratuit
             </Link>
             <a href={links.whatsapp} target="_blank" rel="noopener noreferrer" className="btn bg-[#25D366] text-onyx hover:bg-[#1fb957]">
-              <WhatsAppIcon className="size-5" /> WhatsApp : réponse sous 2 h de 8h à 20h
+              <WhatsAppIcon className="size-5" /> WhatsApp : réponse sous 2 h (lundi au samedi, 8h–20h)
             </a>
           </div>
           <p className="mt-6 text-center text-sm text-silk/80">
@@ -158,7 +160,7 @@ export default function CanapeAnnecyPage() {
         </div>
       </section>
 
-      <CtaBand title="Votre canapé nettoyé chez vous" text="Envoyez 2 photos sur WhatsApp : je confirme le prix exact avant de venir. Réponse sous 2 h (8h–20h), déplacement inclus." />
+      <CtaBand title="Votre canapé nettoyé chez vous" text="Envoyez 2 photos sur WhatsApp : je confirme le prix exact avant de venir. Réponse sous 2 h (lundi au samedi, 8h–20h), déplacement inclus." />
     </>
   );
 }

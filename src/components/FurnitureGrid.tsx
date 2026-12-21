@@ -43,7 +43,7 @@ export function FurnitureGrid({ detailed = false }: { detailed?: boolean }) {
                 {service.priceFactors}
               </p>
               {detailed && service.id === "canape" && (
-                <Link href="/nettoyage-canape-a-domicile-annecy" className="mt-4 text-sm font-semibold text-pearl underline underline-offset-4 hover:text-champagne">
+                <Link href="/nettoyage-canape-a-domicile" className="mt-4 text-sm font-semibold text-pearl underline underline-offset-4 hover:text-champagne">
                   Tout savoir sur le nettoyage de canapé à domicile →
                 </Link>
               )}

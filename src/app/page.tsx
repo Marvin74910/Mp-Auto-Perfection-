@@ -52,7 +52,7 @@ export default function HomePage() {
             <p className="lead mt-6 max-w-xl">
               Sièges, moquettes, canapés, matelas, tapis : je remets à neuf vos textiles{" "}
               <strong className="font-semibold text-pearl">directement chez vous</strong>, avec du matériel
-              professionnel Kärcher Puzzi, vapeur et ozone. Déplacement inclus dans un rayon de {site.radiusKm} km,{" "}
+              professionnel Kärcher Puzzi 8/1, vapeur et ozone. Déplacement inclus dans un rayon de {site.radiusKm} km,{" "}
               {site.responseTime}.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -184,7 +184,7 @@ export default function HomePage() {
       <section className="section" aria-labelledby="zones">
         <div className="container-page">
           <SectionHeading id="zones" eyebrow="Zones d'intervention" title="Intervention à domicile dans le 74, le 01 et le 73">
-            De Valserhône à Annecy, de Gex à Aix-les-Bains : je me déplace chez vous dans un rayon de {site.radiusKm} km
+            De Seyssel à Valserhône, de Frangy à Rumilly, et jusqu&apos;à Annecy, Gex ou Aix-les-Bains : je me déplace chez vous dans un rayon de {site.radiusKm} km
             autour de {site.baseCity}.
           </SectionHeading>
           <ZonesOverview />

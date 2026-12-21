@@ -44,8 +44,10 @@ export const site = {
   shortDescription:
     "Nettoyage professionnel à domicile de l'intérieur des véhicules et de l'ameublement textile (canapés, fauteuils, matelas, tapis, chaises) dans un rayon de 50 km autour de Saint-Germain-sur-Rhône : Haute-Savoie, Ain et Savoie.",
   /** Horaires de joignabilité et délai de réponse (affichés partout sur le site) */
-  hours: "8h–20h",
-  responseTime: "réponse sous 2 h (8h–20h)",
+  hours: "Du lundi au samedi, de 8h à 20h (fermé le dimanche)",
+  /** Horaires au format Schema.org (JSON-LD LocalBusiness) */
+  openingHours: { days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], opens: "08:00", closes: "20:00", short: "Mo-Sa 08:00-20:00" },
+  responseTime: "réponse sous 2 h (lundi au samedi, 8h–20h)",
   /** Fiche Google Business (avis clients, Schema.org sameAs) */
   googleBusinessUrl: "https://share.google/3wOzDGOK4WhDazoQW",
   /** Date de création de l'entreprise */
@@ -74,7 +76,7 @@ export const site = {
 
 /** Matériel et produits professionnels utilisés (noms affichés sur tout le site) */
 export const equipment = {
-  extractor: "Kärcher Puzzi 1/8",
+  extractor: "Kärcher Puzzi 8/1",
   tornador: "pistolet pneumatique Tornador",
   steam: "nettoyeur vapeur",
   ozone: "générateur d'ozone",
@@ -107,7 +109,7 @@ export const strengths: { icon: StrengthIcon; title: string; text: string }[] = 
   {
     icon: "sparkles",
     title: "Matériel & produits pro",
-    text: "Injecteur-extracteur Kärcher Puzzi 1/8, pistolet Tornador, nettoyeur vapeur, générateur d'ozone et produits Koch Chemie.",
+    text: "Injecteur-extracteur Kärcher Puzzi 8/1, pistolet Tornador, nettoyeur vapeur, générateur d'ozone et produits Koch Chemie.",
   },
   {
     icon: "shield",
@@ -122,7 +124,7 @@ export const strengths: { icon: StrengthIcon; title: string; text: string }[] = 
   {
     icon: "wind",
     title: "Réponse sous 2 h",
-    text: "Je réponds sous 2 h de 8h à 20h. Intervention auto d'environ 2h30, résultat visible dès la fin.",
+    text: "Je réponds sous 2 h, du lundi au samedi de 8h à 20h. Intervention auto d'environ 2h30, résultat visible dès la fin.",
   },
 ];
 
@@ -459,7 +461,7 @@ export const faq: { question: string; answer: string }[] = [
   {
     question: "Dans quelles zones intervenez-vous ?",
     answer:
-      "J'interviens à domicile dans un rayon de 50 km autour de Saint-Germain-sur-Rhône (74910) : Haute-Savoie (Seyssel, Frangy, Rumilly, Annecy, Saint-Julien-en-Genevois, Annemasse), Ain (Valserhône / Bellegarde-sur-Valserine, Gex, Culoz, Belley) et Savoie (Aix-les-Bains et la Chautagne).",
+      "J'interviens à domicile dans un rayon de 50 km autour de Saint-Germain-sur-Rhône (74910) : Haute-Savoie (Seyssel, Frangy, Clermont, Rumilly, Annecy, Saint-Julien-en-Genevois, Annemasse), Ain (Valserhône / Bellegarde-sur-Valserine, Gex, Culoz, Belley) et Savoie (Aix-les-Bains et la Chautagne).",
   },
   {
     question: "Quelle est la différence entre l'Intérieur Simple et l'Intérieur Complet ?",
@@ -469,7 +471,7 @@ export const faq: { question: string; answer: string }[] = [
   {
     question: "Combien coûte le nettoyage d'un canapé, d'un matelas ou d'un tapis ?",
     answer:
-      "Prix de départ, déplacement inclus dans un rayon de 50 km : canapé 2–3 places dès 45 €, canapé d'angle dès 75 €, matelas 2 places dès 45 €, tapis dès 35 €, lot de 2 chaises dès 14 €. Le prix exact dépend des dimensions, du tissu et de l'état : envoyez 2 photos sur WhatsApp ou via le formulaire, et je vous confirme le prix exact avant de venir (réponse sous 2 h, de 8h à 20h).",
+      "Prix de départ, déplacement inclus dans un rayon de 50 km : canapé 2–3 places dès 45 €, canapé d'angle dès 75 €, matelas 2 places dès 45 €, tapis dès 35 €, lot de 2 chaises dès 14 €. Le prix exact dépend des dimensions, du tissu et de l'état : envoyez 2 photos sur WhatsApp ou via le formulaire, et je vous confirme le prix exact avant de venir (réponse sous 2 h, du lundi au samedi de 8h à 20h).",
   },
   {
     question: "Que se passe-t-il si je ne suis pas satisfait du résultat ?",
@@ -571,7 +573,7 @@ export const realisations: Realisation[] = [
     note: "Photos brutes non retouchées, prises sous le même angle exact avant et après l'intervention.",
     alt: "Canapé d'angle 5/6 places avant/après nettoyage par injection-extraction à domicile",
     links: [
-      { href: "/nettoyage-canape-a-domicile-annecy", label: "Nettoyage de canapé à domicile" },
+      { href: "/nettoyage-canape-a-domicile", label: "Nettoyage de canapé à domicile" },
       { href: "/prestations-mobilier#canape", label: "Tarifs canapé" },
     ],
     before: "/images/canape-avant.jpg",
@@ -625,13 +627,35 @@ export const navigation = [
 /* -------------------------------------------------------------------------- */
 /* 10. AVIS CLIENTS GOOGLE                                                    */
 /* -------------------------------------------------------------------------- */
-/*  Collez ici des avis RÉELS copiés mot pour mot depuis la fiche Google.      */
-/*  Les cartes ne s'affichent qu'à partir de 3 avis ; en dessous, seul le     */
-/*  lien vers la fiche Google est affiché. N'inventez jamais d'avis.          */
-/*  Exemple de format :                                                        */
-/*  { text: "Texte exact de l'avis", firstName: "Prénom", city: "Commune",     */
-/*    date: "novembre 2025" },                                                 */
+/*  Avis RÉELS copiés mot pour mot depuis la fiche Google (orthographe          */
+/*  d'origine conservée). Les cartes ne s'affichent qu'à partir de 3 avis.     */
+/*  N'inventez jamais d'avis. Pas de balisage AggregateRating.                  */
 
-export type AvisClient = { text: string; firstName: string; city: string; date: string };
+export type AvisClient = { text: string; author: string; rating: number; date: string };
 
-export const avisClients: AvisClient[] = [];
+/** Note affichée sous le titre du bloc : à mettre à jour quand de nouveaux avis arrivent. */
+export const avisSummary = "Note de 5,0/5 sur Google (4 avis)";
+
+export const avisClients: AvisClient[] = [
+  {
+    author: "André B.",
+    rating: 5,
+    date: "Novembre 2026",
+    text: "Très content ! Personne sérieuse ,Travail parfait, Marvin est très arrangeant et ponctuel. Rien à redire. Je recommande vivement !",
+  },
+  {
+    author: "Mary",
+    rating: 5,
+    date: "Novembre 2025",
+    text: "Prestation au top du top! Travail excellent, propreté et sérieux irréprochable. La voiture de ma fille était dans un état pitoyable, Marvin l a transformée, merci!!",
+  },
+  {
+    author: "Cindy M.",
+    rating: 5,
+    date: "Février 2026",
+    // TODO : extrait tronqué à l'origine. Coller ici la suite exacte de l'avis depuis la fiche Google (ne rien inventer).
+    text: "Très satisfaite du travail de Marvin. Sérieux et professionnel !",
+  },
+  // TODO : 4e avis à ajouter plus tard (Romain Bret), texte exact copié depuis la fiche Google :
+  // { author: "Romain B.", rating: 5, date: "Mois Année", text: "…" },
+];

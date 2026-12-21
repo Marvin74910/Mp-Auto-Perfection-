@@ -5,7 +5,7 @@ const routes: { path: string; priority: number; changeFrequency: "weekly" | "mon
   { path: "", priority: 1, changeFrequency: "weekly" },
   { path: "/prestations-automobile", priority: 0.9, changeFrequency: "monthly" },
   { path: "/prestations-mobilier", priority: 0.9, changeFrequency: "monthly" },
-  { path: "/nettoyage-canape-a-domicile-annecy", priority: 0.9, changeFrequency: "monthly" },
+  { path: "/nettoyage-canape-a-domicile", priority: 0.9, changeFrequency: "monthly" },
   { path: "/zones-intervention", priority: 0.8, changeFrequency: "monthly" },
   { path: "/realisations", priority: 0.7, changeFrequency: "weekly" },
   { path: "/contact", priority: 0.8, changeFrequency: "monthly" },

@@ -8,9 +8,9 @@ import { pageMetadata } from "@/lib/seo";
 const path = "/zones-intervention";
 
 export const metadata = pageMetadata({
-  title: "Nettoyage à domicile Annecy, Rumilly, Seyssel, Valserhône",
+  title: "Nettoyage à domicile Seyssel, Valserhône, Frangy, Rumilly",
   description:
-    "Communes desservies : Annecy, Rumilly, Seyssel, Frangy, Valserhône, Gex, Aix-les-Bains. Voiture dès 70 €, canapé dès 45 €, déplacement inclus.",
+    "Communes desservies : Seyssel, Valserhône, Frangy, Rumilly, Clermont, Chindrieux, et aussi Annecy, Gex, Aix-les-Bains. Voiture dès 70 €, canapé dès 45 €.",
   path,
   absoluteTitle: true,
 });
@@ -21,11 +21,12 @@ export default function ZonesPage() {
       <PageHero
         breadcrumb={{ name: "Zones d'intervention", path }}
         eyebrow={`Rayon de ${site.radiusKm} km autour de ${site.baseCity}`}
-        title="Nettoyage auto et canapé à domicile : les communes desservies"
+        title="Nettoyage auto et canapé à domicile : Seyssel, Valserhône, Rumilly et communes desservies"
       >
         Basé à {site.baseCity} ({site.basePostalCode}), je me déplace chez vous pour le nettoyage intérieur de votre
-        véhicule et de vos canapés, matelas, tapis et chaises, en Haute-Savoie (74), dans l&apos;Ain (01) et en Savoie
-        (73). Déplacement inclus dans un rayon de {site.radiusKm} km.
+        véhicule et de vos canapés, matelas, tapis et chaises, d&apos;abord dans le bassin proche : Seyssel,
+        Valserhône / Bellegarde, Frangy, Rumilly, Clermont et Chindrieux. Annecy, Gex et Aix-les-Bains sont également
+        desservis dans le rayon de {site.radiusKm} km, déplacement inclus.
       </PageHero>
 
       <nav aria-label="Départements" className="sticky top-16 z-30 border-b border-marble/15 bg-onyx/90 backdrop-blur lg:top-20">

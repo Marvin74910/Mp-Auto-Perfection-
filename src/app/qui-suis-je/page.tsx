@@ -67,9 +67,9 @@ export default function AboutPage() {
             </article>
             <article className="card p-6">
               <Clock className="size-7 text-champagne" aria-hidden="true" />
-              <h3 className="mt-3 font-semibold text-pearl">Horaires : {site.hours}</h3>
+              <h3 className="mt-3 font-semibold text-pearl">Horaires : lundi au samedi, 8h–20h</h3>
               <p className="mt-2 text-sm leading-relaxed text-silk/80">
-                Je réponds à vos demandes sous 2 h, de 8h à 20h, par téléphone, WhatsApp ou via le formulaire de devis.
+                {site.hours}. Je réponds à vos demandes sous 2 h, par téléphone, WhatsApp ou via le formulaire de devis.
               </p>
             </article>
             <article className="card p-6">

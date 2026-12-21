@@ -76,6 +76,14 @@ export default function ContactPage() {
                 <span className="block text-sm text-silk/80">Haute-Savoie · Ain · Savoie</span>
               </span>
             </div>
+            <div className="card flex items-center gap-4 p-5">
+              <Clock className="size-6 shrink-0 text-champagne" aria-hidden="true" />
+              <span>
+                <span className="block text-xs text-silk/70">Horaires</span>
+                <span className="font-semibold text-pearl">Du lundi au samedi, 8h00 – 20h00</span>
+                <span className="block text-sm text-silk/80">Fermé le dimanche</span>
+              </span>
+            </div>
             <div className="card p-5">
               <h3 className="font-semibold text-pearl">Prix de départ textile</h3>
               <ul className="mt-3 space-y-1.5 text-sm text-silk/85">
@@ -98,7 +106,7 @@ export default function ContactPage() {
                 <ShieldCheck className="size-4 text-champagne" aria-hidden="true" /> Satisfait ou re-traité gratuitement
               </li>
               <li className="flex items-center gap-2">
-                <Clock className="size-4 text-champagne" aria-hidden="true" /> Réponse sous 2 h (8h–20h), déplacement inclus
+                <Clock className="size-4 text-champagne" aria-hidden="true" /> Réponse sous 2 h (lundi au samedi, 8h–20h), déplacement inclus
               </li>
             </ul>
           </aside>

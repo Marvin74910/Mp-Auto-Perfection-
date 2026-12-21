@@ -5,7 +5,7 @@ import { WhatsAppIcon } from "./icons";
 
 export function CtaBand({
   title = "Prêt à retrouver un intérieur comme neuf ?",
-  text = "Devis gratuit et sans engagement, réponse sous 2 h (8h–20h). J'interviens chez vous dans un rayon de 50 km autour de Saint-Germain-sur-Rhône, déplacement inclus.",
+  text = "Devis gratuit et sans engagement, réponse sous 2 h (lundi au samedi, 8h–20h). J'interviens chez vous dans un rayon de 50 km autour de Saint-Germain-sur-Rhône, déplacement inclus.",
 }: {
   title?: string;
   text?: string;

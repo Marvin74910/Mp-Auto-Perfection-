@@ -68,7 +68,13 @@ export function localBusinessJsonLd() {
     image: `${site.url}/opengraph-image`,
     logo: `${site.url}/brand/logo-full.png`,
     priceRange: "14€ - 110€+",
-    // Horaires 8h–20h : jours d'ouverture non confirmés → openingHours volontairement absent. [À CONFIRMER]
+    openingHours: site.openingHours.short,
+    openingHoursSpecification: {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: site.openingHours.days,
+      opens: site.openingHours.opens,
+      closes: site.openingHours.closes,
+    },
     sameAs: [site.googleBusinessUrl],
     foundingDate: site.founded.iso,
     founder: { "@type": "Person", name: site.legal.ownerName },

@@ -68,10 +68,10 @@ Les avis s'affichent sur l'accueil à partir de **3 avis réels**, copiés mot p
 Ajoutez-les dans `src/data/site.ts`, tableau `avisClients` (section 10) :
 
 ```ts
-{ text: "Texte exact de l'avis", firstName: "Prénom", city: "Commune", date: "novembre 2025" },
+{ author: "Prénom N.", rating: 5, date: "Novembre 2025", text: "Texte exact de l'avis" },
 ```
 
-En dessous de 3 avis, seul le bouton « Consulter mes avis clients sur Google » est affiché. N'ajoutez jamais d'avis inventé.
+Mettez aussi à jour `avisSummary` (note et nombre d'avis). En dessous de 3 avis, seul le bouton « Consulter mes avis clients sur Google » est affiché. N'ajoutez jamais d'avis inventé.
 
 ## Prix, durées et mentions légales
 
