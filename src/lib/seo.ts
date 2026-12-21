@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import {
   autoFormulas,
+  equipment,
   faq,
-  furnitureServices,
+  furniturePrices,
   site,
   zones,
 } from "@/data/site";
@@ -66,7 +67,11 @@ export function localBusinessJsonLd() {
     email: site.email,
     image: `${site.url}/opengraph-image`,
     logo: `${site.url}/brand/logo-full.png`,
-    priceRange: "70 € - 110 € (auto) · mobilier sur devis",
+    priceRange: "14€ - 110€+",
+    // Horaires 8h–20h : jours d'ouverture non confirmés → openingHours volontairement absent. [À CONFIRMER]
+    sameAs: [site.googleBusinessUrl],
+    foundingDate: site.founded.iso,
+    founder: { "@type": "Person", name: site.legal.ownerName },
     currenciesAccepted: "EUR",
     address: {
       "@type": "PostalAddress",
@@ -104,6 +109,8 @@ export function localBusinessJsonLd() {
       "Injection-extraction",
       "Nettoyage vapeur",
       "Désinfection à l'ozone",
+      equipment.extractor,
+      "Koch Chemie",
     ],
     hasOfferCatalog: {
       "@type": "OfferCatalog",
@@ -112,6 +119,7 @@ export function localBusinessJsonLd() {
         ...autoFormulas.map((f) => ({
           "@type": "Offer",
           name: `Nettoyage ${f.name}`,
+          description: `${f.price} €, déplacement inclus dans un rayon de ${site.radiusKm} km`,
           price: f.price,
           priceCurrency: "EUR",
           url: `${site.url}/prestations-automobile`,
@@ -121,14 +129,19 @@ export function localBusinessJsonLd() {
             serviceType: "Nettoyage intérieur automobile",
           },
         })),
-        ...furnitureServices.map((s) => ({
+        ...furniturePrices.map((p) => ({
           "@type": "Offer",
-          name: `Nettoyage ${s.name}`,
-          description: "Tarif sur devis gratuit",
+          name: `Nettoyage ${p.label.toLowerCase()}${p.unit ? ` (${p.unit})` : ""}`,
+          description: `À partir de ${p.price} €, déplacement inclus dans un rayon de ${site.radiusKm} km`,
           url: `${site.url}/prestations-mobilier`,
+          priceSpecification: {
+            "@type": "PriceSpecification",
+            minPrice: p.price,
+            priceCurrency: "EUR",
+          },
           itemOffered: {
             "@type": "Service",
-            name: s.title,
+            name: `Nettoyage ${p.label.toLowerCase()} à domicile`,
             serviceType: "Nettoyage d'ameublement textile",
           },
         })),

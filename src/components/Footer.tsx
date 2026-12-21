@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Mail, MapPin, Phone } from "lucide-react";
+import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import { furnitureServices, links, mainCityNames, navigation, site } from "@/data/site";
 import { Logo } from "./Logo";
 import { WhatsAppIcon } from "./icons";
@@ -26,7 +26,10 @@ export function Footer() {
             </li>
             {furnitureServices.map((s) => (
               <li key={s.id}>
-                <Link href="/prestations-mobilier" className="hover:text-pearl">
+                <Link
+                  href={s.id === "canape" ? "/nettoyage-canape-a-domicile-annecy" : `/prestations-mobilier#${s.id}`}
+                  className="hover:text-pearl"
+                >
                   Nettoyage {s.name.toLowerCase()}
                 </Link>
               </li>
@@ -62,6 +65,9 @@ export function Footer() {
                 <Mail className="size-4 shrink-0 text-champagne" aria-hidden="true" /> {site.email}
               </a>
             </li>
+            <li className="flex items-center gap-2 text-silk/80">
+              <Clock className="size-4 shrink-0 text-champagne" aria-hidden="true" /> {site.hours} · {site.responseTime}
+            </li>
             <li className="inline-flex items-start gap-2 text-silk/80">
               <MapPin className="mt-0.5 size-4 shrink-0 text-champagne" aria-hidden="true" />
               {site.baseCity} ({site.basePostalCode}) — intervention à domicile
@@ -84,6 +90,16 @@ export function Footer() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link href="/qui-suis-je" className="hover:text-pearl">
+                  Qui suis-je ?
+                </Link>
+              </li>
+              <li>
+                <a href={site.googleBusinessUrl} target="_blank" rel="noopener noreferrer" className="hover:text-pearl">
+                  Avis Google
+                </a>
+              </li>
               <li>
                 <Link href="/mentions-legales" className="hover:text-pearl">
                   Mentions légales & confidentialité

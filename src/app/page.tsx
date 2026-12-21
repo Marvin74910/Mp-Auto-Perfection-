@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, Car, Check, Sofa } from "lucide-react";
 import { AutoPricing } from "@/components/AutoPricing";
+import { AvisClients } from "@/components/AvisClients";
 import { BeforeAfter } from "@/components/BeforeAfter";
 import { CtaBand } from "@/components/CtaBand";
 import { Faq } from "@/components/Faq";
@@ -14,9 +15,9 @@ import { autoFormulas, realisations, site } from "@/data/site";
 import { faqJsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "MP Auto Perfection | Nettoyage Auto & Canapé à Domicile (74, 01, 73)",
+  title: "Nettoyage voiture et canapé à domicile (74, 01, 73)",
   description:
-    "Nettoyage automobile intérieur, shampouinage canapé et désinfection à domicile dans un rayon de 50 km autour de Saint-Germain-sur-Rhône. Devis gratuit.",
+    "Intérieur voiture dès 70 €, canapé dès 45 € (déplacement inclus, devis gratuit sur photo). Intervention à 50 km autour de Saint-Germain-sur-Rhône.",
   path: "/",
   absoluteTitle: true,
 });
@@ -45,21 +46,22 @@ export default function HomePage() {
               {site.baseCity} · rayon {site.radiusKm} km
             </p>
             <h1 className="font-display text-[2rem] leading-[1.1] font-black tracking-tight text-balance text-pearl sm:text-5xl lg:text-[3.4rem]">
-              Nettoyage intérieur auto & canapé{" "}
+              Nettoyage de voiture et de canapé{" "}
               <span className="text-pearl">à domicile</span> en Haute-Savoie, Ain et Savoie
             </h1>
             <p className="lead mt-6 max-w-xl">
               Sièges, moquettes, canapés, matelas, tapis : je remets à neuf vos textiles{" "}
               <strong className="font-semibold text-pearl">directement chez vous</strong>, avec du matériel
-              professionnel Kärcher Puzzi, vapeur et ozone. Sans immobiliser votre véhicule.
+              professionnel Kärcher Puzzi, vapeur et ozone. Déplacement inclus dans un rayon de {site.radiusKm} km,{" "}
+              {site.responseTime}.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link href={`/contact?service=${complet.id}`} className="btn-primary px-6 py-4 text-base">
-                Réserver l&apos;{complet.name} — {complet.price} €
+                Réserver un créneau (devis gratuit)
                 <ArrowRight className="size-4" aria-hidden="true" />
               </Link>
               <Link href="/contact?service=canape" className="btn-secondary px-6 py-4 text-base">
-                Devis canapé / matelas gratuit
+                Devis canapé / matelas gratuit (dès 45 €)
               </Link>
             </div>
             <ul className="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-sm text-silk/80">
@@ -79,7 +81,9 @@ export default function HomePage() {
               <div className="absolute top-0 right-0 h-32 w-32 rounded-full bg-champagne/15 blur-2xl" aria-hidden="true" />
               <Car className="size-8 text-champagne" aria-hidden="true" />
               <p className="mt-4 font-display text-xl font-bold text-pearl">Intérieur automobile</p>
-              <p className="mt-1 text-sm text-silk/80">2 formules claires, à domicile ou au travail.</p>
+              <p className="mt-1 text-sm text-silk/80">
+                2 formules claires : {complet.name} {complet.price} € ou Intérieur Simple, à domicile ou au travail.
+              </p>
               <p className="mt-5 flex items-baseline gap-2">
                 <span className="text-sm text-silk/70">à partir de</span>
                 <span className="font-display text-3xl font-black text-pearl">70 €</span>
@@ -95,9 +99,10 @@ export default function HomePage() {
               <div className="absolute top-0 right-0 h-32 w-32 rounded-full bg-champagne/10 blur-2xl" aria-hidden="true" />
               <Sofa className="size-8 text-champagne" aria-hidden="true" />
               <p className="mt-4 font-display text-xl font-bold text-pearl">Canapés, matelas & tapis</p>
-              <p className="mt-1 text-sm text-silk/80">Injection-extraction et vapeur contre taches, odeurs, acariens.</p>
+              <p className="mt-1 text-sm text-silk/80">Injection-extraction et vapeur contre taches et odeurs, déplacement inclus.</p>
               <p className="mt-5 flex items-baseline gap-2">
-                <span className="font-display text-2xl font-black text-pearl">Sur devis gratuit</span>
+                <span className="text-sm text-silk/70">à partir de</span>
+                <span className="font-display text-3xl font-black text-pearl">45 €</span>
                 <span className="ml-auto inline-flex items-center gap-1 text-sm font-semibold text-pearl group-hover:gap-2">
                   Découvrir <ArrowRight className="size-4 transition-all" aria-hidden="true" />
                 </span>
@@ -114,6 +119,12 @@ export default function HomePage() {
             Pourquoi choisir MP Auto Perfection
           </h2>
           <Strengths />
+          <p className="mt-8 text-center text-sm text-silk/70">
+            Qui intervient chez vous ?{" "}
+            <Link href="/qui-suis-je" className="font-semibold text-silk underline underline-offset-4 hover:text-pearl">
+              Découvrez qui je suis
+            </Link>
+          </p>
         </div>
       </section>
 
@@ -121,19 +132,22 @@ export default function HomePage() {
       <section className="section" aria-labelledby="formules-auto">
         <div className="container-page">
           <SectionHeading id="formules-auto" eyebrow="Intérieur automobile" title="Nettoyage intérieur de voiture à domicile : 2 formules" center>
-            Comparez ligne par ligne : l&apos;Intérieur Complet traite en profondeur les taches, les odeurs et les
-            bactéries que la simple aspiration ne retire pas.
+            Comparez ligne par ligne : l&apos;Intérieur Complet traite en profondeur les taches et les odeurs que la
+            simple aspiration ne retire pas.
           </SectionHeading>
           <AutoPricing />
         </div>
       </section>
 
+      {/* AVIS CLIENTS */}
+      <AvisClients />
+
       {/* MOBILIER */}
       <section className="section border-t border-marble/15 bg-velvet/25" aria-labelledby="mobilier">
         <div className="container-page">
           <SectionHeading id="mobilier" eyebrow="Ameublement textile" title="Nettoyage de canapés, matelas, tapis et chaises à domicile" center>
-            Le même matériel professionnel que pour l&apos;automobile, au service de votre intérieur. Chaque meuble
-            est unique : vous recevez un devis gratuit et personnalisé.
+            Le même matériel professionnel que pour l&apos;automobile, au service de votre intérieur. Prix de départ
+            affichés, déplacement inclus : envoyez 2 photos et je confirme le prix exact avant de venir.
           </SectionHeading>
           <FurnitureGrid />
         </div>
@@ -142,7 +156,7 @@ export default function HomePage() {
       {/* PROCESS */}
       <section className="section" aria-labelledby="comment">
         <div className="container-page">
-          <SectionHeading id="comment" eyebrow="Simple & rapide" title="Comment se déroule une intervention ?" />
+          <SectionHeading id="comment" eyebrow="Simple & rapide" title="Comment se déroule un nettoyage à domicile ?" />
           <Process />
         </div>
       </section>

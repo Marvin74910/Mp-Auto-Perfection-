@@ -61,3 +61,20 @@ npm run build
 1. vercel.com → *Add New Project* → importer ce dépôt GitHub (framework détecté : Next.js, aucun réglage).
 2. *Settings → Domains* : ajouter `mp-autoperfection.fr` (et `www`, redirigé vers le domaine principal).
 3. Google Search Console : ajouter le domaine et soumettre `https://mp-autoperfection.fr/sitemap.xml`.
+
+## Avis clients Google
+
+Les avis s'affichent sur l'accueil à partir de **3 avis réels**, copiés mot pour mot depuis la fiche Google.
+Ajoutez-les dans `src/data/site.ts`, tableau `avisClients` (section 10) :
+
+```ts
+{ text: "Texte exact de l'avis", firstName: "Prénom", city: "Commune", date: "novembre 2025" },
+```
+
+En dessous de 3 avis, seul le bouton « Consulter mes avis clients sur Google » est affiché. N'ajoutez jamais d'avis inventé.
+
+## Prix, durées et mentions légales
+
+Tous les prix (formules auto et prix de départ textile), les durées (2h30, séchage 2 à 6 h), le matériel et les
+informations légales (SIREN, SIRET, TVA, médiateur) sont centralisés dans `src/data/site.ts`.
+

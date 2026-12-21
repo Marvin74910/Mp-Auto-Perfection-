@@ -8,10 +8,11 @@ import { pageMetadata } from "@/lib/seo";
 const path = "/realisations";
 
 export const metadata = pageMetadata({
-  title: "Réalisations avant / après — intérieur auto & canapés",
+  title: "Avant / après : nettoyage de voiture et canapé (74, 01, 73)",
   description:
-    "Photos avant / après de nettoyages intérieurs de voitures et de canapés réalisés à domicile en Haute-Savoie, Ain et Savoie par MP Auto Perfection.",
+    "Photos avant / après brutes : DS7, Fiat Panda, Audi A4, Dacia Duster et canapé d'angle nettoyés à domicile en 74, 01 et 73. Devis gratuit.",
   path,
+  absoluteTitle: true,
 });
 
 export default function RealisationsPage() {
@@ -22,17 +23,18 @@ export default function RealisationsPage() {
       <PageHero
         breadcrumb={{ name: "Réalisations", path }}
         eyebrow="Avant / après"
-        title="Réalisations : nettoyage intérieur auto et canapés avant / après"
+        title="Avant / après : voitures et canapé nettoyés à domicile"
       >
-        Quelques exemples de remises à neuf réalisées à domicile. Les photos parlent d&apos;elles-mêmes.
+        Des interventions réelles, avec la commune, la formule et le tarif facturé. Les photos sont brutes, non
+        retouchées.
       </PageHero>
 
       <section className="section" aria-labelledby="real-auto">
         <div className="container-page">
           <SectionHeading id="real-auto" eyebrow="Automobile" title="Intérieurs de véhicules" />
           <div className="grid gap-5 sm:grid-cols-2">
-            {auto.map((r, i) => (
-              <BeforeAfter key={`auto-${i}`} item={r} />
+            {auto.map((r) => (
+              <BeforeAfter key={r.title} item={r} />
             ))}
           </div>
         </div>
@@ -42,8 +44,8 @@ export default function RealisationsPage() {
         <div className="container-page">
           <SectionHeading id="real-mobilier" eyebrow="Mobilier" title="Canapés" />
           <div className="grid gap-5 sm:grid-cols-2">
-            {mobilier.map((r, i) => (
-              <BeforeAfter key={`mobilier-${i}`} item={r} />
+            {mobilier.map((r) => (
+              <BeforeAfter key={r.title} item={r} />
             ))}
           </div>
         </div>

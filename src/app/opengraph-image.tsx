@@ -34,7 +34,7 @@ export default function OpengraphImage() {
             Nettoyage intérieur auto & canapé à domicile
           </div>
           <div style={{ fontSize: 28, color: "#eee5d9" }}>Haute-Savoie · Ain · Savoie</div>
-          <div style={{ fontSize: 28, color: "#d2b68a" }}>Intérieur Complet 110 € · Mobilier sur devis</div>
+          <div style={{ fontSize: 28, color: "#d2b68a" }}>Intérieur dès 70 € · Canapé dès 45 €</div>
         </div>
       </div>
     ),

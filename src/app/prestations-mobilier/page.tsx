@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { BeforeAfter } from "@/components/BeforeAfter";
 import { CtaBand } from "@/components/CtaBand";
 import { Faq } from "@/components/Faq";
 import { FurnitureGrid } from "@/components/FurnitureGrid";
@@ -5,20 +7,22 @@ import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { Process } from "@/components/Process";
 import { SectionHeading } from "@/components/SectionHeading";
-import { faq, site } from "@/data/site";
+import { faq, realisations, site } from "@/data/site";
 import { faqJsonLd, pageMetadata, serviceJsonLd } from "@/lib/seo";
 
 const path = "/prestations-mobilier";
 const description =
-  "Nettoyage de canapé, fauteuil, matelas, tapis et chaises en tissu à domicile par injection-extraction et vapeur. Taches, odeurs, acariens. Devis gratuit — 74, 01, 73.";
+  "Canapé dès 45 €, matelas 45 €, tapis 35 €, déplacement inclus. Nettoyage par injection-extraction, sec au toucher en 2 à 6 h. Devis sur photo.";
 
 export const metadata = pageMetadata({
-  title: "Nettoyage canapé, matelas & tapis à domicile — sur devis",
+  title: "Nettoyage canapé et matelas à domicile : Annecy, 74, 01",
   description,
   path,
+  absoluteTitle: true,
 });
 
-const furnitureFaq = faq.filter((f) => /canapé|eau|devis|ozone|re-traité/i.test(f.question));
+const furnitureFaq = faq.filter((f) => /canapé|eau|coûte|ozone|re-traité/i.test(f.question));
+const furnitureRealisations = realisations.filter((r) => r.category === "mobilier").slice(0, 2);
 
 const priceFactors = [
   { title: "Dimensions", text: "Taille du canapé, du matelas ou surface du tapis." },
@@ -35,15 +39,16 @@ export default function FurniturePage() {
 
       <PageHero
         breadcrumb={{ name: "Canapés & mobilier", path }}
-        eyebrow="Ameublement textile · sur devis gratuit"
+        eyebrow="Ameublement textile · déplacement inclus"
         title={
           <>
-            Nettoyage de canapé, matelas et tapis à domicile <span className="text-pearl">dans le 74, le 01 et le 73</span>
+            Nettoyage de canapé, matelas et tapis à domicile, <span className="text-pearl">d&apos;Annecy à Valserhône</span>
           </>
         }
       >
         Canapés, fauteuils, matelas, tapis, moquettes et chaises en tissu : je les nettoie en profondeur chez vous par
-        injection-extraction et vapeur, dans un rayon de {site.radiusKm} km autour de {site.baseCity}.
+        injection-extraction et vapeur, dans un rayon de {site.radiusKm} km autour de {site.baseCity} (74, 01, 73).
+        Prix de départ affichés, prix exact confirmé sur photo.
       </PageHero>
 
       <section className="section" aria-labelledby="prestations">
@@ -55,9 +60,9 @@ export default function FurniturePage() {
 
       <section className="section border-t border-marble/15 bg-velvet/25" aria-labelledby="pourquoi-devis">
         <div className="container-page">
-          <SectionHeading id="pourquoi-devis" eyebrow="Tarifs" title="Pourquoi un devis plutôt qu'un prix fixe ?">
-            Pour vous proposer un prix juste, sans mauvaise surprise. Envoyez-moi quelques photos : le devis est
-            gratuit et sans engagement.
+          <SectionHeading id="pourquoi-devis" eyebrow="Tarifs" title="Comment je confirme le prix exact">
+            Les prix affichés sont des prix de départ, déplacement inclus. Envoyez 2 photos sur WhatsApp : je confirme
+            le prix exact avant de venir, sans mauvaise surprise.
           </SectionHeading>
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {priceFactors.map((f) => (
@@ -72,8 +77,24 @@ export default function FurniturePage() {
 
       <section className="section" aria-labelledby="deroulement">
         <div className="container-page">
-          <SectionHeading id="deroulement" eyebrow="Déroulement" title="Comment ça se passe ?" />
+          <SectionHeading id="deroulement" eyebrow="Déroulement" title="Comment se déroule un nettoyage à domicile ?" />
           <Process />
+        </div>
+      </section>
+
+      <section className="section border-t border-marble/15" aria-labelledby="real-mobilier">
+        <div className="container-page">
+          <SectionHeading id="real-mobilier" eyebrow="Réalisations" title="Avant / après : canapé nettoyé à domicile" />
+          <div className="grid gap-5 md:grid-cols-2">
+            {furnitureRealisations.map((r) => (
+              <BeforeAfter key={r.title} item={r} />
+            ))}
+          </div>
+          <p className="mt-6 text-sm">
+            <Link href="/realisations" className="font-semibold text-pearl underline underline-offset-4 hover:text-champagne">
+              Voir toutes les réalisations →
+            </Link>
+          </p>
         </div>
       </section>
 
@@ -84,7 +105,7 @@ export default function FurniturePage() {
         </div>
       </section>
 
-      <CtaBand title="Votre canapé mérite une seconde jeunesse" text="Décrivez votre meuble via le formulaire ou envoyez une photo sur WhatsApp : devis gratuit et sans engagement." />
+      <CtaBand title="Votre canapé mérite une seconde jeunesse" text="Envoyez 2 photos sur WhatsApp : je confirme le prix exact avant de venir. Réponse sous 2 h (8h–20h), déplacement inclus." />
     </>
   );
 }

@@ -22,14 +22,28 @@ export default function LegalPage() {
           <div>
             <h2>Éditeur du site</h2>
             <p>
-              {site.legal.owner} — {site.legal.status}
+              {site.legal.owner}, {site.legal.status}
               <br />
-              Siège : {site.baseCity} ({site.basePostalCode}), {site.baseRegion}
+              Adresse : {site.legal.street}, {site.basePostalCode} {site.baseCity}
               <br />
-              {site.legal.siret ? <>SIRET : {site.legal.siret}<br /></> : null}
+              SIREN : {site.legal.siren} — SIRET : {site.legal.siret}
+              <br />
+              TVA : {site.legal.vat}
+              <br />
               Téléphone : {site.phoneDisplay} — E-mail : {site.email}
+              <br />
+              Directeur de la publication : {site.legal.ownerName}
             </p>
           </div>
+          {site.legal.mediator ? (
+            <div>
+              <h2>Médiation de la consommation</h2>
+              <p>
+                En cas de litige, vous pouvez recourir gratuitement au médiateur de la consommation :{" "}
+                {site.legal.mediator}
+              </p>
+            </div>
+          ) : null}
           <div>
             <h2>Hébergement</h2>
             <p>{site.legal.host}</p>

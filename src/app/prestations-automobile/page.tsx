@@ -1,29 +1,37 @@
-import { CircleCheck, Droplets, Flame, Wind } from "lucide-react";
+import Link from "next/link";
+import { Clock, CircleCheck, Droplets, Flame, Hourglass, Wind, Zap } from "lucide-react";
 import { AutoPricing } from "@/components/AutoPricing";
+import { BeforeAfter } from "@/components/BeforeAfter";
 import { CtaBand } from "@/components/CtaBand";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { SectionHeading } from "@/components/SectionHeading";
 import { Strengths } from "@/components/Strengths";
-import { faq, site } from "@/data/site";
+import { equipment, faq, realisations, site, timings } from "@/data/site";
 import { faqJsonLd, pageMetadata, serviceJsonLd } from "@/lib/seo";
 
 const path = "/prestations-automobile";
 const description =
-  "Nettoyage intérieur de voiture à domicile : Intérieur Simple 70 € ou Intérieur Complet 110 € (injecteur-extracteur, vapeur, cuir, ozone). Haute-Savoie, Ain, Savoie.";
+  "Intérieur Simple à 70 € ou Complet à 110 € : sièges, tapis, vapeur, cuir, vitres. Intervention ~2h30 chez vous en 74, 01 et 73, déplacement inclus.";
 
 export const metadata = pageMetadata({
-  title: "Nettoyage intérieur voiture à domicile — 70 € ou 110 €",
+  title: "Nettoyage intérieur voiture à domicile 74 : 70 € ou 110 €",
   description,
   path,
+  absoluteTitle: true,
 });
 
 const techniques = [
   {
     icon: Droplets,
-    title: "Injecteur-extracteur Kärcher Puzzi",
+    title: `Injecteur-extracteur ${equipment.extractor}`,
     text: "Un shampoing est injecté au cœur des fibres puis aspiré avec la saleté : sièges et tapis retrouvent leur couleur d'origine.",
+  },
+  {
+    icon: Zap,
+    title: "Pistolet pneumatique Tornador",
+    text: "L'air comprimé et le produit pulvérisés en rotation délogent la poussière des aérations, coutures, rails de sièges et recoins difficiles d'accès.",
   },
   {
     icon: Flame,
@@ -38,9 +46,11 @@ const techniques = [
   {
     icon: Wind,
     title: "Désinfection à l'ozone",
-    text: "Si besoin, l'ozone neutralise les odeurs de tabac, d'animaux ou d'humidité et élimine bactéries et moisissures.",
+    text: "Nettoyage en profondeur à la vapeur et traitement à l'ozone pour assainir les textiles et aider à neutraliser les odeurs tenaces de tabac, d'animaux ou d'humidité.",
   },
 ];
+
+const autoRealisations = realisations.filter((r) => r.category === "auto").slice(0, 2);
 
 const autoFaq = faq.filter((f) => /ozone|Intérieur|eau|re-traité/.test(f.question));
 
@@ -55,12 +65,14 @@ export default function AutoPage() {
         eyebrow="Intérieur automobile · à domicile"
         title={
           <>
-            Nettoyage intérieur de voiture à domicile en <span className="text-pearl">Haute-Savoie, Ain et Savoie</span>
+            Nettoyage intérieur de voiture à domicile : <span className="text-pearl">70 € ou 110 €</span>
           </>
         }
       >
-        Deux formules simples et transparentes. J&apos;interviens sur votre parking, à la maison ou au travail, dans un
-        rayon de {site.radiusKm} km autour de {site.baseCity} : votre véhicule n&apos;est jamais immobilisé.
+        Deux formules simples et transparentes, déplacement inclus. J&apos;interviens sur votre parking, à la maison ou au
+        travail, dans un rayon de {site.radiusKm} km autour de {site.baseCity} (Haute-Savoie, Ain et Savoie). Pas
+        besoin de déposer la voiture au garage : comptez {timings.autoDuration} sur place, puis {timings.drying} de
+        séchage pour les sièges lavés.
       </PageHero>
 
       <section className="section" aria-labelledby="comparatif">
@@ -70,6 +82,28 @@ export default function AutoPage() {
             chaque formule.
           </SectionHeading>
           <AutoPricing />
+          <div className="mt-12 grid gap-4 sm:grid-cols-2" aria-label="Durée et séchage">
+            <div className="card flex gap-4 p-6">
+              <Clock className="size-7 shrink-0 text-champagne" aria-hidden="true" />
+              <div>
+                <h3 className="font-semibold text-pearl">Durée d&apos;intervention : {timings.autoDuration}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-silk/80">
+                  Pour un véhicule, formule à 70 € comme à 110 €, {timings.autoDurationNote}. Vous gardez votre voiture
+                  chez vous pendant toute l&apos;intervention.
+                </p>
+              </div>
+            </div>
+            <div className="card flex gap-4 p-6">
+              <Hourglass className="size-7 shrink-0 text-champagne" aria-hidden="true" />
+              <div>
+                <h3 className="font-semibold text-pearl">Séchage des sièges : {timings.drying}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-silk/80">
+                  Après l&apos;injection-extraction, {timings.dryingNote}. Prévoyez de ne pas vous asseoir sur les sièges
+                  lavés avant leur séchage.
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -92,8 +126,24 @@ export default function AutoPage() {
 
       <section className="section" aria-labelledby="garanties">
         <div className="container-page">
-          <SectionHeading id="garanties" eyebrow="Garanties" title="Vos garanties" />
+          <SectionHeading id="garanties" eyebrow="Garanties" title="Mes garanties pour votre voiture et votre canapé" />
           <Strengths />
+        </div>
+      </section>
+
+      <section className="section border-t border-marble/15" aria-labelledby="real-auto">
+        <div className="container-page">
+          <SectionHeading id="real-auto" eyebrow="Réalisations" title="Avant / après : intérieurs nettoyés à domicile" />
+          <div className="grid gap-5 md:grid-cols-2">
+            {autoRealisations.map((r) => (
+              <BeforeAfter key={r.title} item={r} />
+            ))}
+          </div>
+          <p className="mt-6 text-sm">
+            <Link href="/realisations" className="font-semibold text-pearl underline underline-offset-4 hover:text-champagne">
+              Voir toutes les réalisations →
+            </Link>
+          </p>
         </div>
       </section>
 
@@ -104,7 +154,7 @@ export default function AutoPage() {
         </div>
       </section>
 
-      <CtaBand title="Réservez votre Intérieur Complet" />
+      <CtaBand title="Votre devis gratuit pour l'Intérieur Complet" />
     </>
   );
 }

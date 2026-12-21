@@ -1,16 +1,14 @@
 import Link from "next/link";
-import { ArrowRight, Check, FileText } from "lucide-react";
-import { furnitureQuoteNotice, furnitureServices } from "@/data/site";
+import { ArrowRight, Check } from "lucide-react";
+import { furnitureServices } from "@/data/site";
+import { FurniturePrices } from "./FurniturePrices";
 import { furnitureIcons } from "./icons";
 
-/** Cartes des prestations mobilier — sans prix, uniquement sur devis gratuit. */
+/** Cartes des prestations mobilier, précédées du bloc des prix de départ. Ancres : #canape, #matelas, #tapis, #chaises. */
 export function FurnitureGrid({ detailed = false }: { detailed?: boolean }) {
   return (
     <div>
-      <div className="mb-8 flex items-start gap-3 rounded-2xl border border-marble/30 bg-velvet/40 p-4 text-sm text-pearl sm:items-center sm:p-5">
-        <FileText className="size-5 shrink-0 text-champagne" aria-hidden="true" />
-        <p>{furnitureQuoteNotice}</p>
-      </div>
+      <FurniturePrices />
       <div className="grid gap-5 sm:grid-cols-2 lg:gap-6">
         {furnitureServices.map((service) => {
           const Icon = furnitureIcons[service.icon];
@@ -25,7 +23,7 @@ export function FurnitureGrid({ detailed = false }: { detailed?: boolean }) {
                   <Icon className="size-6" aria-hidden="true" />
                 </span>
                 <span className="rounded-full border border-marble/30 px-3 py-1 text-xs font-semibold text-silk">
-                  Sur devis gratuit
+                  {service.priceLabel}
                 </span>
               </div>
               <h3 className="font-display text-xl font-bold text-pearl">
@@ -41,9 +39,14 @@ export function FurnitureGrid({ detailed = false }: { detailed?: boolean }) {
                 ))}
               </ul>
               <p className="mt-5 border-t border-marble/15 pt-4 text-xs text-silk/70">
-                <span className="font-semibold text-silk/80">Tarif sur devis uniquement</span> —{" "}
+                <span className="font-semibold text-silk/80">Prix exact confirmé sur photo</span> —{" "}
                 {service.priceFactors}
               </p>
+              {detailed && service.id === "canape" && (
+                <Link href="/nettoyage-canape-a-domicile-annecy" className="mt-4 text-sm font-semibold text-pearl underline underline-offset-4 hover:text-champagne">
+                  Tout savoir sur le nettoyage de canapé à domicile →
+                </Link>
+              )}
               <Link href={`/contact?service=${service.id}`} className="btn-primary mt-5 w-full">
                 Demander un devis gratuit
                 <ArrowRight className="size-4" aria-hidden="true" />

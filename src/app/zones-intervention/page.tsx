@@ -8,10 +8,11 @@ import { pageMetadata } from "@/lib/seo";
 const path = "/zones-intervention";
 
 export const metadata = pageMetadata({
-  title: "Zones d'intervention — Haute-Savoie, Ain, Savoie (50 km)",
+  title: "Nettoyage à domicile Annecy, Rumilly, Seyssel, Valserhône",
   description:
-    "Nettoyage intérieur auto et canapé à domicile à Valserhône, Bellegarde, Seyssel, Frangy, Rumilly, Annecy, Saint-Julien, Annemasse, Gex, Culoz, Belley et Aix-les-Bains.",
+    "Communes desservies : Annecy, Rumilly, Seyssel, Frangy, Valserhône, Gex, Aix-les-Bains. Voiture dès 70 €, canapé dès 45 €, déplacement inclus.",
   path,
+  absoluteTitle: true,
 });
 
 export default function ZonesPage() {
@@ -20,10 +21,11 @@ export default function ZonesPage() {
       <PageHero
         breadcrumb={{ name: "Zones d'intervention", path }}
         eyebrow={`Rayon de ${site.radiusKm} km autour de ${site.baseCity}`}
-        title="Zones d'intervention : nettoyage à domicile en Haute-Savoie (74), Ain (01) et Savoie (73)"
+        title="Nettoyage auto et canapé à domicile : les communes desservies"
       >
         Basé à {site.baseCity} ({site.basePostalCode}), je me déplace chez vous pour le nettoyage intérieur de votre
-        véhicule et de vos canapés, matelas, tapis et chaises.
+        véhicule et de vos canapés, matelas, tapis et chaises, en Haute-Savoie (74), dans l&apos;Ain (01) et en Savoie
+        (73). Déplacement inclus dans un rayon de {site.radiusKm} km.
       </PageHero>
 
       <nav aria-label="Départements" className="sticky top-16 z-30 border-b border-marble/15 bg-onyx/90 backdrop-blur lg:top-20">
@@ -81,7 +83,7 @@ export default function ZonesPage() {
               </Link>{" "}
               et{" "}
               <Link href="/prestations-mobilier" className="font-semibold text-pearl hover:text-champagne">
-                canapés, matelas, tapis et chaises sur devis
+                canapés, matelas, tapis et chaises (dès 45 € le canapé)
               </Link>
               .
             </p>

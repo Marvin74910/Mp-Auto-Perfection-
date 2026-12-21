@@ -1,7 +1,7 @@
 import { CalendarCheck, House, MessageCircle, Sparkles } from "lucide-react";
 
 const steps = [
-  { icon: MessageCircle, title: "Demande de devis", text: "Formulaire, WhatsApp ou téléphone. Envoyez quelques photos si possible." },
+  { icon: MessageCircle, title: "Demande de devis", text: "Formulaire, WhatsApp ou téléphone, avec 2 photos si possible. Réponse sous 2 h (8h–20h)." },
   { icon: CalendarCheck, title: "Rendez-vous rapide", text: "On fixe ensemble un créneau qui vous arrange, même en semaine au travail." },
   { icon: House, title: "Intervention chez vous", text: "J'arrive avec tout le matériel professionnel : vous n'avez rien à déplacer." },
   { icon: Sparkles, title: "Résultat garanti", text: "Vous validez le résultat. Satisfait ou re-traité gratuitement." },
