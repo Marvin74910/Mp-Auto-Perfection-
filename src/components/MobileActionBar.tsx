@@ -6,7 +6,7 @@ import { WhatsAppIcon } from "./icons";
 /** Barre d'action fixe en bas de l'écran, uniquement sur mobile. */
 export function MobileActionBar() {
   return (
-    <div className="fixed inset-x-0 bottom-0 z-50 border-t border-marble/15 bg-onyx/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl md:hidden">
+    <nav aria-label="Actions rapides" className="fixed inset-x-0 bottom-0 z-50 border-t border-marble/15 bg-onyx/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl md:hidden">
       <div className="grid grid-cols-3 gap-2 px-3 py-2.5">
         <Link
           href="/contact"
@@ -32,6 +32,6 @@ export function MobileActionBar() {
           Appeler
         </a>
       </div>
-    </div>
+    </nav>
   );
 }

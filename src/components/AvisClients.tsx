@@ -6,7 +6,7 @@ const MIN_AVIS = 3;
 
 function Stars({ rating }: { rating: number }) {
   return (
-    <p className="flex gap-0.5" aria-label={`Note : ${rating} sur 5`}>
+    <div className="flex gap-0.5" role="img" aria-label={`Note : ${rating} sur 5`}>
       {Array.from({ length: 5 }, (_, i) => (
         <Star
           key={i}
@@ -14,7 +14,7 @@ function Stars({ rating }: { rating: number }) {
           aria-hidden="true"
         />
       ))}
-    </p>
+    </div>
   );
 }
 

@@ -82,7 +82,7 @@ export default function AutoPage() {
             chaque formule.
           </SectionHeading>
           <AutoPricing />
-          <div className="mt-12 grid gap-4 sm:grid-cols-2" aria-label="Durée et séchage">
+          <div className="mt-12 grid gap-4 sm:grid-cols-2" role="group" aria-label="Durée et séchage">
             <div className="card flex gap-4 p-6">
               <Clock className="size-7 shrink-0 text-champagne" aria-hidden="true" />
               <div>
