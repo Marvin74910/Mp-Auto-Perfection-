@@ -55,6 +55,16 @@ export const metadata: Metadata = {
     googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
   },
   category: "Nettoyage à domicile",
+  // Favicon PNG carré à URL fixe (public/favicon.png, 192×192 = multiple de 48 px, recommandé par Google).
+  // /favicon.ico est ajouté automatiquement (app/favicon.ico). Déclarer `icons` désactive les liens automatiques
+  // de app/icon.png et app/apple-icon.png : ils sont donc listés ici explicitement.
+  icons: {
+    icon: [
+      { url: "/favicon.png", type: "image/png", sizes: "192x192" },
+      { url: "/icon.png", type: "image/png", sizes: "512x512" },
+    ],
+    apple: [{ url: "/apple-icon.png", type: "image/png", sizes: "180x180" }],
+  },
 };
 
 export const viewport: Viewport = {
